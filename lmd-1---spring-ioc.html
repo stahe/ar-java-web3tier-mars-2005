@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -733,26 +735,26 @@
 
 
 
-<h1 id="2-1-spring-ioc">2. <span style="color: #365f91">المادة 1 - Spring IoC</span></h1>
+<h1 id="2-1-spring-ioc">2. <span style="color: #365f91">المادة 1 - <bdi dir="ltr" class="odt-ltr-term">Spring IoC</bdi></span></h1>
 <p><strong>أهداف هذا المستند</strong>:</p>
 <ul>
-<li>استكشاف إمكانيات التكوين والتكامل لإطار عمل Spring (http://www.springframework.org)</li>
-<li>تحديد واستخدام مفهوم IoC (انعكاس التحكم)، المعروف أيضًا باسم حقن التبعية</li>
+<li>استكشاف إمكانيات التكوين والتكامل لإطار عمل <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> (<bdi dir="ltr" class="odt-ltr-term">http://www.springframework.org</bdi>)</li>
+<li>تحديد واستخدام مفهوم <bdi dir="ltr" class="odt-ltr-term">IoC</bdi> (انعكاس التحكم)، المعروف أيضًا باسم حقن التبعية</li>
 </ul>
-<h2 id="21-spring">2.1. <span style="color: #4f81bd">تكوين تطبيق ثلاثي الطبقات باستخدام Spring</span></h2>
+<h2 id="21-spring">2.1. <span style="color: #4f81bd">تكوين تطبيق ثلاثي الطبقات باستخدام <bdi dir="ltr" class="odt-ltr-term">Spring</bdi></span></h2>
 <p>لنأخذ تطبيقًا كلاسيكيًا من 3 طبقات:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006EA0000010B3D100DAD.png" width="680" height="103" style="display:inline-block; margin:4px;width:17.997cm;height:2.715cm;" class="odt-zoomable" data-zoom-src="images/10000000000006EA0000010B3D100DAD.png" /></td></tr></table>
 
-<p>سنفترض أن الوصول إلى طبقتي الأعمال و DAO يتم التحكم فيه بواسطة واجهات Java:</p>
+<p>سنفترض أن الوصول إلى طبقتي الأعمال و <bdi dir="ltr" class="odt-ltr-term">DAO</bdi> يتم التحكم فيه بواسطة واجهات <bdi dir="ltr" class="odt-ltr-term">Java:</bdi></p>
 <ol>
-<li>واجهة [IArticlesDao] لطبقة الوصول إلى البيانات</li>
+<li>واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>] لطبقة الوصول إلى البيانات</li>
 </ol>
 <ol start="2">
-  <li>واجهة [IArticlesManager] لطبقة الأعمال
+  <li>واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesManager</bdi>] لطبقة الأعمال
   </li>
 </ol>
 
-<p>في طبقة الوصول إلى البيانات، أو طبقة DAO (كائن الوصول إلى البيانات)، من الشائع العمل مع نظام إدارة قواعد البيانات (DBMS) وبالتالي مع برنامج تشغيل JDBC. لننظر إلى الهيكل الأساسي لفئة تصل إلى جدول المقالات في نظام إدارة قواعد البيانات:</p>
+<p>في طبقة الوصول إلى البيانات، أو طبقة <bdi dir="ltr" class="odt-ltr-term">DAO</bdi> (كائن الوصول إلى البيانات)، من الشائع العمل مع نظام إدارة قواعد البيانات (<bdi dir="ltr" class="odt-ltr-term">DBMS</bdi>) وبالتالي مع برنامج تشغيل <bdi dir="ltr" class="odt-ltr-term">JDBC.</bdi> لننظر إلى الهيكل الأساسي لفئة تصل إلى جدول المقالات في نظام إدارة قواعد البيانات:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
@@ -801,14 +803,14 @@
 <a id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="w">        </span><span class="p">}</span>
 <a id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>لإجراء عملية على نظام إدارة قواعد البيانات (DBMS)، تتطلب كل طريقة كائن [Connection] يمثل الاتصال بقاعدة البيانات، والذي سيتم من خلاله تبادل البيانات بين قاعدة البيانات ورمز Java. لإنشاء هذا الكائن، يلزم توفر أربعة عناصر من المعلومات:</p>
+<p>لإجراء عملية على نظام إدارة قواعد البيانات (<bdi dir="ltr" class="odt-ltr-term">DBMS</bdi>)، تتطلب كل طريقة كائن [<bdi dir="ltr" class="odt-ltr-term">Connection</bdi>] يمثل الاتصال بقاعدة البيانات، والذي سيتم من خلاله تبادل البيانات بين قاعدة البيانات ورمز <bdi dir="ltr" class="odt-ltr-term">Java.</bdi> لإنشاء هذا الكائن، يلزم توفر أربعة عناصر من المعلومات:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>String driverClassName
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">اسم فئة برنامج تشغيل JDBC لنظام إدارة قواعد البيانات</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">اسم فئة برنامج تشغيل <bdi dir="ltr" class="odt-ltr-term">JDBC</bdi> لنظام إدارة قواعد البيانات</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>String url
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">عنوان URL JDBC لقاعدة البيانات المراد استخدامها</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">عنوان <bdi dir="ltr" class="odt-ltr-term">URL JDBC</bdi> لقاعدة البيانات المراد استخدامها</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>سلسلة user
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">بيانات الاعتماد المستخدمة لإنشاء الاتصال</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
@@ -816,7 +818,7 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">كلمة المرور الخاصة بهذا الاسم المستخدم</div></td></tr></table>
 
-<p>كيف يمكن لفئة [ArticlesDaoPlainJdbc] السابقة الحصول على هذه المعلومات؟ هناك عدة احتمالات:</p>
+<p>كيف يمكن لفئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] السابقة الحصول على هذه المعلومات؟ هناك عدة احتمالات:</p>
 <p><strong>الحل 1</strong> - المعلومات مدمجة في الفئة:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
 <span class="normal"><a href="#__codelineno-5-2">2</a></span>
@@ -834,7 +836,7 @@
 <a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">pwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;somepassword&quot;</span><span class="p">;</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w"> </span><span class="p">....</span>
 </code></pre></div></td></tr></table></div>
-<p>عيب هذا الحل هو أنه يتعين عليك تعديل كود Java كلما تغيرت أي من هذه المعلومات، مثل تغيير كلمة المرور.</p>
+<p>عيب هذا الحل هو أنه يتعين عليك تعديل كود <bdi dir="ltr" class="odt-ltr-term">Java</bdi> كلما تغيرت أي من هذه المعلومات، مثل تغيير كلمة المرور.</p>
 <p><strong>الحل 2</strong> - يتم تمرير المعلومات إلى الكائن أثناء إنشائه:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
@@ -866,7 +868,7 @@
 <a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="w">    </span><span class="p">...</span>
 <a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>هنا، يتلقى الكائن المعلومات التي يحتاجها ليعمل عند إنشائه. وبذلك تنتقل المشكلة إلى الكود الذي زوده بهذه المعلومات الأربع. كيف حصل عليها؟ يمكن للفئة التالية [ArticlesManagerWithDataBase] في طبقة الأعمال إنشاء كائن [ArticlesDaoPlainJdbc] من طبقة الوصول إلى البيانات:</p>
+<p>هنا، يتلقى الكائن المعلومات التي يحتاجها ليعمل عند إنشائه. وبذلك تنتقل المشكلة إلى الكود الذي زوده بهذه المعلومات الأربع. كيف حصل عليها؟ يمكن للفئة التالية [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] في طبقة الأعمال إنشاء كائن [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] من طبقة الوصول إلى البيانات:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000574000000DCCE9FF2AB.png" width="680" height="107" style="display:inline-block; margin:4px;width:17.997cm;height:2.836cm;" class="odt-zoomable" data-zoom-src="images/1000000000000574000000DCCE9FF2AB.png" /></td></tr></table>
 
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
@@ -901,8 +903,8 @@
 <a id="__codelineno-7-15" name="__codelineno-7-15"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-7-16" name="__codelineno-7-16"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>يمكننا أن نرى، مرة أخرى، أن المعلومات اللازمة لإنشاء كائن [ArticlesDaoPlainJdbc] يتم توفيرها لمُنشئ كائن [ArticlesManagerWithDataBase]. يمكننا أن نتخيل أن هذه المعلومات يتم تمريرها إليه من طبقة أعلى، مثل طبقة واجهة المستخدم. وبذلك نصل تدريجياً إلى أعلى طبقة في التطبيق. نظرًا لموقعها، لا يتم استدعاء هذه الطبقة من قبل طبقة يمكنها تمرير معلومات التكوين التي تحتاجها إليها. لذلك يجب أن نجد بديلاً للتكوين القائم على المنشئ. النهج القياسي لتكوين تطبيق في أعلى طبقة له هو استخدام ملف يحتوي على جميع المعلومات التي من المحتمل أن تتغير بمرور الوقت. قد يكون هناك العديد من هذه الملفات. عند بدء تشغيل التطبيق، ستقوم طبقة التهيئة بإنشاء جميع أو جزء من الكائنات المطلوبة من قبل الطبقات المختلفة للتطبيق.</p>
-<p>هناك مجموعة متنوعة من ملفات التكوين. الاتجاه الحالي هو استخدام ملفات XML. هذا هو النهج الذي تتبعه Spring. قد يبدو الملف الذي يقوم بتكوين كائن [ArticlesDaoPlainJdbc] كما يلي:</p>
+<p>يمكننا أن نرى، مرة أخرى، أن المعلومات اللازمة لإنشاء كائن [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] يتم توفيرها لمُنشئ كائن [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]. يمكننا أن نتخيل أن هذه المعلومات يتم تمريرها إليه من طبقة أعلى، مثل طبقة واجهة المستخدم. وبذلك نصل تدريجياً إلى أعلى طبقة في التطبيق. نظرًا لموقعها، لا يتم استدعاء هذه الطبقة من قبل طبقة يمكنها تمرير معلومات التكوين التي تحتاجها إليها. لذلك يجب أن نجد بديلاً للتكوين القائم على المنشئ. النهج القياسي لتكوين تطبيق في أعلى طبقة له هو استخدام ملف يحتوي على جميع المعلومات التي من المحتمل أن تتغير بمرور الوقت. قد يكون هناك العديد من هذه الملفات. عند بدء تشغيل التطبيق، ستقوم طبقة التهيئة بإنشاء جميع أو جزء من الكائنات المطلوبة من قبل الطبقات المختلفة للتطبيق.</p>
+<p>هناك مجموعة متنوعة من ملفات التكوين. الاتجاه الحالي هو استخدام ملفات <bdi dir="ltr" class="odt-ltr-term">XML.</bdi> هذا هو النهج الذي تتبعه <bdi dir="ltr" class="odt-ltr-term">Spring.</bdi> قد يبدو الملف الذي يقوم بتكوين كائن [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] كما يلي:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
@@ -941,10 +943,10 @@
 <a id="__codelineno-8-18" name="__codelineno-8-18"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-8-19" name="__codelineno-8-19"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>التطبيق هو مجموعة من الكائنات التي يطلق عليها Spring <strong>اسم</strong> beans، لأنها تتبع معيار JavaBean لتسمية أدوات الوصول والمُهيئات (getters/setters) للحقول الخاصة للكائن. غالبًا ما يتم إنشاء الكائنات في التطبيق التي تخدم غرضًا محددًا كمثيل واحد. وتسمى هذه الكائنات <strong>singletons</strong>. وبالتالي، في مثال التطبيق متعدد المستويات الذي نناقشه هنا، سيتم التعامل مع الوصول إلى قاعدة بيانات المقالات بواسطة مثيل واحد من فئة [ArticlesDaoPlainJdbc]. بالنسبة لتطبيق الويب، تخدم كائنات الخدمة هذه عدة عملاء في وقت واحد. ولا يتم إنشاء كائن خدمة لكل عميل.</p>
-<p>يسمح ملف تكوين Spring أعلاه بإنشاء كائن خدمة واحد من النوع [ArticlesDaoPlainJdbc] في حزمة تسمى [istia.st.articles.dao]. يتم تعريف المعلومات الأربع المطلوبة من قبل منشئ هذا الكائن داخل علامة <strong>&lt;bean&gt;...&lt;/bean&gt;</strong>. سيكون هناك عدد من علامات <strong>&lt;bean&gt;</strong> يساوي عدد الكائنات الفردية المراد إنشاؤها.</p>
-<p>متى يتم إنشاء الكائنات المُعرَّفة في ملف Spring؟ يمكن أن تتولى الطريقة <strong>الرئيسية</strong> للتطبيق عملية تهيئة التطبيق، إن وُجدت. أما بالنسبة لتطبيق الويب، فقد تكون هذه هي الطريقة [<strong>init</strong>] الخاصة بـ servlet الرئيسي. فكل تطبيق يحتوي على طريقة يُضمن أنها ستكون أول ما يتم تنفيذه. وعادةً ما تتم عملية إنشاء الكائنات الفردية (singletons) ضمن هذه الطريقة.</p>
-<p>لنأخذ مثالاً. لنفترض أننا نريد اختبار فئة [ArticlesDaoPlainJdbc] السابقة باستخدام اختبار JUnit. تحتوي فئة اختبار JUnit على طريقة [<strong>setUp</strong>] يتم تنفيذها قبل أي طريقة أخرى. وهنا سنقوم بإنشاء الكائن الفردي [ArticlesDaoPlainJdbc].</p>
+<p>التطبيق هو مجموعة من الكائنات التي يطلق عليها <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> <strong>اسم</strong> <bdi dir="ltr" class="odt-ltr-term">beans</bdi>، لأنها تتبع معيار <bdi dir="ltr" class="odt-ltr-term">JavaBean</bdi> لتسمية أدوات الوصول والمُهيئات (<bdi dir="ltr" class="odt-ltr-term">getters/setters</bdi>) للحقول الخاصة للكائن. غالبًا ما يتم إنشاء الكائنات في التطبيق التي تخدم غرضًا محددًا كمثيل واحد. وتسمى هذه الكائنات <strong><bdi dir="ltr" class="odt-ltr-term">singletons</bdi></strong>. وبالتالي، في مثال التطبيق متعدد المستويات الذي نناقشه هنا، سيتم التعامل مع الوصول إلى قاعدة بيانات المقالات بواسطة مثيل واحد من فئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>]. بالنسبة لتطبيق الويب، تخدم كائنات الخدمة هذه عدة عملاء في وقت واحد. ولا يتم إنشاء كائن خدمة لكل عميل.</p>
+<p>يسمح ملف تكوين <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> أعلاه بإنشاء كائن خدمة واحد من النوع [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] في حزمة تسمى [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.dao</bdi>]. يتم تعريف المعلومات الأربع المطلوبة من قبل منشئ هذا الكائن داخل علامة <strong>&lt;<bdi dir="ltr" class="odt-ltr-term">bean</bdi>&gt;...&lt;/<bdi dir="ltr" class="odt-ltr-term">bean</bdi>&gt;</strong>. سيكون هناك عدد من علامات <strong>&lt;<bdi dir="ltr" class="odt-ltr-term">bean</bdi>&gt;</strong> يساوي عدد الكائنات الفردية المراد إنشاؤها.</p>
+<p>متى يتم إنشاء الكائنات المُعرَّفة في ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi>؟ يمكن أن تتولى الطريقة <strong>الرئيسية</strong> للتطبيق عملية تهيئة التطبيق، إن وُجدت. أما بالنسبة لتطبيق الويب، فقد تكون هذه هي الطريقة [<strong><bdi dir="ltr" class="odt-ltr-term">init</bdi></strong>] الخاصة بـ <bdi dir="ltr" class="odt-ltr-term">servlet</bdi> الرئيسي. فكل تطبيق يحتوي على طريقة يُضمن أنها ستكون أول ما يتم تنفيذه. وعادةً ما تتم عملية إنشاء الكائنات الفردية (<bdi dir="ltr" class="odt-ltr-term">singletons</bdi>) ضمن هذه الطريقة.</p>
+<p>لنأخذ مثالاً. لنفترض أننا نريد اختبار فئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] السابقة باستخدام اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit.</bdi> تحتوي فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> على طريقة [<strong><bdi dir="ltr" class="odt-ltr-term">setUp</bdi></strong>] يتم تنفيذها قبل أي طريقة أخرى. وهنا سنقوم بإنشاء الكائن الفردي [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>].</p>
 <p>إذا اتبعنا نهج تمرير معلومات التكوين عبر المنشئ، فسيكون لدينا فئة الاختبار التالية:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
@@ -972,8 +974,8 @@
 <a id="__codelineno-9-12" name="__codelineno-9-12"></a>                <span class="s2">&quot;jdbc:firebirdsql:localhost/3050:d:/databases/dbarticles.gdb&quot;</span><span class="p">,</span><span class="s2">&quot;someone&quot;</span><span class="p">,</span><span class="s2">&quot;somepassword&quot;</span><span class="p">);</span>
 <a id="__codelineno-9-13" name="__codelineno-9-13"></a>    <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>يجب أن تعرف الفئة المستدعية [TestArticlesPlainJdbc] المعلومات الأربع المطلوبة لتهيئة الكائن الفردي [ArticlesDaoPlainJdbc] المراد إنشاؤه. </p>
-<p>إذا اتبعنا نهج تمرير معلومات التكوين عبر ملف تكوين، فيمكننا الحصول على فئة الاختبار التالية باستخدام ملف Spring الموصوف أعلاه.</p>
+<p>يجب أن تعرف الفئة المستدعية [<bdi dir="ltr" class="odt-ltr-term">TestArticlesPlainJdbc</bdi>] المعلومات الأربع المطلوبة لتهيئة الكائن الفردي [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] المراد إنشاؤه. </p>
+<p>إذا اتبعنا نهج تمرير معلومات التكوين عبر ملف تكوين، فيمكننا الحصول على فئة الاختبار التالية باستخدام ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> الموصوف أعلاه.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
@@ -998,27 +1000,27 @@
 <a id="__codelineno-10-11" name="__codelineno-10-11"></a>          <span class="s2">&quot;springArticlesPlainJdbc.xml&quot;</span><span class="p">)))</span><span class="o">.</span><span class="n">getBean</span><span class="p">(</span><span class="s2">&quot;articlesDao&quot;</span><span class="p">);</span>
 <a id="__codelineno-10-12" name="__codelineno-10-12"></a>    <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>هنا، لا تحتاج الفئة المستدعية [TestSpringArticlesPlainJdbc] إلى معرفة المعلومات المطلوبة لتهيئة الكائن الفردي المراد إنشاؤه. بل تحتاج فقط إلى معرفة:</p>
+<p>هنا، لا تحتاج الفئة المستدعية [<bdi dir="ltr" class="odt-ltr-term">TestSpringArticlesPlainJdbc</bdi>] إلى معرفة المعلومات المطلوبة لتهيئة الكائن الفردي المراد إنشاؤه. بل تحتاج فقط إلى معرفة:</p>
 <ol>
-  <li>[springArticlesPlainJdbc.xml]: اسم ملف تكوين Spring الموصوف أعلاه
+  <li>[<bdi dir="ltr" class="odt-ltr-term">springArticlesPlainJdbc.xml</bdi>]: اسم ملف تكوين <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> الموصوف أعلاه
   </li>
-  <li>[articlesDao]: اسم الكائن الفردي المراد إنشاؤه
+  <li>[<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>]: اسم الكائن الفردي المراد إنشاؤه
   </li>
 </ol>
 
-<p>لا يؤثر أي تعديل على ملف التكوين، خارج هذين الكيانين، على كود Java. هذه الطريقة لتكوين كائنات التطبيق مرنة للغاية. لتكوين نفسه، يحتاج التطبيق إلى معرفة أمرين فقط:</p>
+<p>لا يؤثر أي تعديل على ملف التكوين، خارج هذين الكيانين، على كود <bdi dir="ltr" class="odt-ltr-term">Java.</bdi> هذه الطريقة لتكوين كائنات التطبيق مرنة للغاية. لتكوين نفسه، يحتاج التطبيق إلى معرفة أمرين فقط:</p>
 <ul>
-  <li>اسم ملف Spring الذي يحتوي على تعريفات الكائنات الفردية المراد إنشاؤها
+  <li>اسم ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> الذي يحتوي على تعريفات الكائنات الفردية المراد إنشاؤها
   </li>
-  <li>أسماء هذه الكائنات الفردية، التي يستخدمها كود Java للحصول على مرجع إلى الكائنات التي تم ربطها بها عبر ملف التكوين
+  <li>أسماء هذه الكائنات الفردية، التي يستخدمها كود <bdi dir="ltr" class="odt-ltr-term">Java</bdi> للحصول على مرجع إلى الكائنات التي تم ربطها بها عبر ملف التكوين
   </li>
 </ul>
 
 <h2 id="22">2.2. <span style="color: #4f81bd">حقن التبعية وانعكاس التحكم</span></h2>
-<p>دعونا الآن نقدم مفهوم حقن التبعية الذي يستخدمه Spring لتكوين التطبيقات. يُستخدم أيضًا مصطلح <strong>انعكاس</strong> التحكم (IoC). لننظر إلى بناء الكائن الفردي [ArticlesManagerWithDataBase] في الطبقة التجارية لتطبيقنا:</p>
+<p>دعونا الآن نقدم مفهوم حقن التبعية الذي يستخدمه <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> لتكوين التطبيقات. يُستخدم أيضًا مصطلح <strong>انعكاس</strong> التحكم (<bdi dir="ltr" class="odt-ltr-term">IoC</bdi>). لننظر إلى بناء الكائن الفردي [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] في الطبقة التجارية لتطبيقنا:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005AA0000011FE2C73955.png" width="680" height="135" style="display:inline-block; margin:4px;width:17.997cm;height:3.561cm;" class="odt-zoomable" data-zoom-src="images/10000000000005AA0000011FE2C73955.png" /></td></tr></table>
 
-<p>للوصول إلى البيانات من نظام إدارة قواعد البيانات (DBMS)، يجب أن تستخدم طبقة الأعمال خدمات كائن ينفذ واجهة [IArticlesDao]، على سبيل المثال، كائن من النوع [ArticlesDaoPlainJdbc]. قد يبدو كود فئة [ArticlesManagerWithDataBase] كما يلي:</p>
+<p>للوصول إلى البيانات من نظام إدارة قواعد البيانات (<bdi dir="ltr" class="odt-ltr-term">DBMS</bdi>)، يجب أن تستخدم طبقة الأعمال خدمات كائن ينفذ واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>]، على سبيل المثال، كائن من النوع [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>]. قد يبدو كود فئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] كما يلي:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ArticlesManagerWithDataBase</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IArticlesManager</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">     </span><span class="c1">// a data access instance</span>
@@ -1036,17 +1038,17 @@
 <a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="p">}</span>
 </code></pre></div>
-<p>من المفترض أن تقوم فئة [ArticlesDaoPlainJdbc] بتنفيذ واجهة [IArticlesDao] هنا:</p>
+<p>من المفترض أن تقوم فئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] بتنفيذ واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>] هنا:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ArticlesDaoPlainJdbc</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="p">{...}</span>
 </code></pre></div>
-<p>لإنشاء الكائن الفردي [IArticlesDao] المطلوب لتشغيل الفئة، يستخدم منشئها اسم الفئة التي تنفذ واجهة [IArticlesDao] بشكل صريح:</p>
+<p>لإنشاء الكائن الفردي [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>] المطلوب لتشغيل الفئة، يستخدم منشئها اسم الفئة التي تنفذ واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>] بشكل صريح:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>articlesDao =(IArticlesDao) new ArticlesDaoPlainJdbc(...);
 </code></pre></div>
-<p>وبالتالي، لدينا <strong>تبعية مبرمجة بشكل ثابت على اسم الفئة في الكود</strong>. إذا تغيرت الفئة التي تنفذ واجهة [IArticlesDao]، <strong>فسيكون من الضروري تعديل</strong> الكود في المنشئ السابق. لدينا العلاقات التالية بين الكائنات:</p>
+<p>وبالتالي، لدينا <strong>تبعية مبرمجة بشكل ثابت على اسم الفئة في الكود</strong>. إذا تغيرت الفئة التي تنفذ واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>]، <strong>فسيكون من الضروري تعديل</strong> الكود في المنشئ السابق. لدينا العلاقات التالية بين الكائنات:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000059800000176CCEEEBCB.png" width="680" height="178" style="display:inline-block; margin:4px;width:17.997cm;height:4.701cm;" class="odt-zoomable" data-zoom-src="images/100000000000059800000176CCEEEBCB.png" /></td></tr></table>
 
-<p>تقوم فئة [ArticlesManagerWithDataBase] بنفسها بإنشاء الكائن [ArticlesDaoPlainJdbc] الذي تحتاجه. وبالعودة إلى مصطلح &quot;انعكاس التحكم&quot;، يمكننا القول إنها هي التي تمتلك &quot;التحكم&quot; لإنشاء الكائن الذي تحتاجه.</p>
-<p>إذا كنا سنكتب فئة اختبار JUnit لفئة [ArticlesManagerWithDataBase]، فقد تبدو كما يلي:</p>
+<p>تقوم فئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] بنفسها بإنشاء الكائن [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] الذي تحتاجه. وبالعودة إلى مصطلح &quot;انعكاس التحكم&quot;، يمكننا القول إنها هي التي تمتلك &quot;التحكم&quot; لإنشاء الكائن الذي تحتاجه.</p>
+<p>إذا كنا سنكتب فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> لفئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]، فقد تبدو كما يلي:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
@@ -1067,8 +1069,8 @@
 <a id="__codelineno-14-9" name="__codelineno-14-9"></a><span class="w">                </span><span class="s">&quot;jdbc:firebirdsql:localhost/3050:d:/databases/dbarticles.gdb&quot;</span><span class="p">,</span><span class="s">&quot;someone&quot;</span><span class="p">,</span><span class="s">&quot;somepassword&quot;</span><span class="p">);</span>
 <a id="__codelineno-14-10" name="__codelineno-14-10"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>تقوم فئة الاختبار بإنشاء مثيل لفئة الأعمال [ArticlesManagerWithDataBase]، والتي تقوم بدورها بإنشاء مثيل لفئة الوصول إلى البيانات [ArticlesDaoPlainJdbc] في منشئها.</p>
-<p>يغني حل Spring فئة الأعمال [ArticlesManagerWithDataBase] عن الحاجة إلى معرفة اسم [ArticlesDaoPlainJdbc] لفئة الوصول إلى البيانات التي تحتاجها. وهذا يسمح بتغيير الفئة دون تعديل كود Java لفئة الأعمال. يتيح Spring إنشاء كلا النوعين من العناصر الفردية في وقت واحد: واحدة لطبقة الوصول إلى البيانات والأخرى لطبقة الأعمال. سيحدد ملف تكوين Spring حبة جديدة:</p>
+<p>تقوم فئة الاختبار بإنشاء مثيل لفئة الأعمال [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]، والتي تقوم بدورها بإنشاء مثيل لفئة الوصول إلى البيانات [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] في منشئها.</p>
+<p>يغني حل <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> فئة الأعمال [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] عن الحاجة إلى معرفة اسم [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] لفئة الوصول إلى البيانات التي تحتاجها. وهذا يسمح بتغيير الفئة دون تعديل كود <bdi dir="ltr" class="odt-ltr-term">Java</bdi> لفئة الأعمال. يتيح <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> إنشاء كلا النوعين من العناصر الفردية في وقت واحد: واحدة لطبقة الوصول إلى البيانات والأخرى لطبقة الأعمال. سيحدد ملف تكوين <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> حبة جديدة:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-15-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-15-3"> 3</a></span>
@@ -1125,9 +1127,9 @@
 <a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    &lt;/bean&gt;
 </code></pre></div>
 <ol>
-  <li>تم تعريف الفئة التي تنفذ حبة [articlesManager]: [ArticlesManagerWithDataBase]
+  <li>تم تعريف الفئة التي تنفذ حبة [<bdi dir="ltr" class="odt-ltr-term">articlesManager</bdi>]: [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]
   </li>
-  <li>يتم تعيين قيمة لحقل [articlesDao] في bean عبر العلامة<b> &lt;property name=&quot;articlesDao&quot;&gt;</b>. هذا هو الحقل المحدد في فئة [ArticlesManagerWithDataBase]:
+  <li>يتم تعيين قيمة لحقل [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] في <bdi dir="ltr" class="odt-ltr-term">bean</bdi> عبر العلامة<b> &lt;<bdi dir="ltr" class="odt-ltr-term">property name</bdi>=&quot;<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>&quot;&gt;</b>. هذا هو الحقل المحدد في فئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]:
   </li>
 </ol>
 
@@ -1155,9 +1157,9 @@
 <a id="__codelineno-17-11" name="__codelineno-17-11"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-17-12" name="__codelineno-17-12"></a><span class="w">  </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>لكي يتم تهيئة الحقل [articlesDao] بواسطة Spring وعلامة &lt;property&gt; الخاصة به، يجب أن يتبع الحقل معيار JavaBean ويجب أن تكون هناك طريقة [setArticlesDao] لتهيئة الحقل [articlesDao]. لاحظ أن اسم الأسلوب مشتق بالضبط من اسم الحقل. وبالمثل، غالبًا ما توجد طريقة [get...] لاسترداد قيمة الحقل. وهنا، تكون هذه الطريقة هي [getArticlesDao]. في هذا الإصدار الجديد، <strong>لم تعد</strong> فئة [ArticlesManagerWithDataBase] <strong>تحتوي على منشئ</strong>. فهي لم تعد بحاجة إليه.</p>
+<p>لكي يتم تهيئة الحقل [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] بواسطة <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> وعلامة &lt;<bdi dir="ltr" class="odt-ltr-term">property</bdi>&gt; الخاصة به، يجب أن يتبع الحقل معيار <bdi dir="ltr" class="odt-ltr-term">JavaBean</bdi> ويجب أن تكون هناك طريقة [<bdi dir="ltr" class="odt-ltr-term">setArticlesDao</bdi>] لتهيئة الحقل [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>]. لاحظ أن اسم الأسلوب مشتق بالضبط من اسم الحقل. وبالمثل، غالبًا ما توجد طريقة [<bdi dir="ltr" class="odt-ltr-term">get...</bdi>] لاسترداد قيمة الحقل. وهنا، تكون هذه الطريقة هي [<bdi dir="ltr" class="odt-ltr-term">getArticlesDao</bdi>]. في هذا الإصدار الجديد، <strong>لم تعد</strong> فئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] <strong>تحتوي على منشئ</strong>. فهي لم تعد بحاجة إليه.</p>
 <ul>
-  <li>القيمة التي سيخصصها Spring لحقل [articlesDao] هي قيمة bean [articlesDao] المحددة في ملف التكوين الخاص به:
+  <li>القيمة التي سيخصصها <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> لحقل [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] هي قيمة <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] المحددة في ملف التكوين الخاص به:
   </li>
 </ul>
 
@@ -1173,19 +1175,19 @@
 <a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="o">&lt;</span><span class="err">/bean&gt;</span>
 </code></pre></div>
 <ul>
-  <li>عندما يقوم Spring بإنشاء الكائن الفردي [ArticlesManagerWithDataBase]، فإنه سيقوم أيضًا بإنشاء الكائن الفردي [ArticlesDaoPlainJdbc]:
+  <li>عندما يقوم <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> بإنشاء الكائن الفردي [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]، فإنه سيقوم أيضًا بإنشاء الكائن الفردي [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>]:
     <ul>
-      <li>سيقوم Spring بإنشاء مخطط تبعيات للـ beans وسيلاحظ أن bean [articlesManager] يعتمد على bean [articlesDao]
+      <li>سيقوم <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> بإنشاء مخطط تبعيات للـ <bdi dir="ltr" class="odt-ltr-term">beans</bdi> وسيلاحظ أن <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">articlesManager</bdi>] يعتمد على <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>]
       </li>
-      <li>وسيقوم بإنشاء bean [articlesDao]، أي كائن من النوع [ArticlesDaoPlainJdbc]
+      <li>وسيقوم بإنشاء <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>]، أي كائن من النوع [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>]
       </li>
-      <li>ثم سيقوم بإنشاء الكائن [articlesManager] من النوع [ArticlesManagerWithDataBase]
+      <li>ثم سيقوم بإنشاء الكائن [<bdi dir="ltr" class="odt-ltr-term">articlesManager</bdi>] من النوع [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]
       </li>
     </ul>
   </li>
 </ul>
 
-<p>الآن دعونا نتخيل اختبار JUnit لفئة [ArticlesManagerWithDataBase]. قد يبدو كما يلي:</p>
+<p>الآن دعونا نتخيل اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> لفئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]. قد يبدو كما يلي:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-20-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-20-3"> 3</a></span>
@@ -1208,22 +1210,22 @@
 <a id="__codelineno-20-10" name="__codelineno-20-10"></a><span class="w">          </span><span class="s">&quot;springArticlesManagerWithDataBase.xml&quot;</span><span class="p">))).</span><span class="n">getBean</span><span class="p">(</span><span class="s">&quot;articlesManager&quot;</span><span class="p">);</span>
 <a id="__codelineno-20-11" name="__codelineno-20-11"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>دعونا نتابع عملية إنشاء العنصرين الفريدين المحددين في ملف Spring المسمى [springArticlesManagerWithDataBase.xml]. </p>
+<p>دعونا نتابع عملية إنشاء العنصرين الفريدين المحددين في ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> المسمى [<bdi dir="ltr" class="odt-ltr-term">springArticlesManagerWithDataBase.xml</bdi>]. </p>
 <ul>
-  <li>تطلب طريقة [setUp] أعلاه مرجعًا إلى الحبة المسماة [articlesManager]
+  <li>تطلب طريقة [<bdi dir="ltr" class="odt-ltr-term">setUp</bdi>] أعلاه مرجعًا إلى الحبة المسماة [<bdi dir="ltr" class="odt-ltr-term">articlesManager</bdi>]
   </li>
-  <li>يستشير Spring ملف التكوين الخاص به، ويجد bean [articlesManager]. إذا كان قد تم إنشاؤه بالفعل، فإنه يعرض ببساطة مرجعًا إلى الكائن (السينجلتون)؛ وإلا، فإنه يقوم بإنشائه.
+  <li>يستشير <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> ملف التكوين الخاص به، ويجد <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">articlesManager</bdi>]. إذا كان قد تم إنشاؤه بالفعل، فإنه يعرض ببساطة مرجعًا إلى الكائن (السينجلتون)؛ وإلا، فإنه يقوم بإنشائه.
   </li>
-  <li>يكتشف Spring تبعية الكائن [articlesManager] للكائن [articlesDao]. لذلك يقوم بإنشاء الكائن الفردي [articlesDao] من النوع [ArticlesDaoPlainJdbc] إذا لم يكن قد تم إنشاؤه بالفعل (ككائن فردي).
+  <li>يكتشف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> تبعية الكائن [<bdi dir="ltr" class="odt-ltr-term">articlesManager</bdi>] للكائن [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>]. لذلك يقوم بإنشاء الكائن الفردي [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] من النوع [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoPlainJdbc</bdi>] إذا لم يكن قد تم إنشاؤه بالفعل (ككائن فردي).
   </li>
-  <li>يقوم بإنشاء الكائن الفردي [articlesManager] من النوع [ArticlesManagerWithDataBase]
+  <li>يقوم بإنشاء الكائن الفردي [<bdi dir="ltr" class="odt-ltr-term">articlesManager</bdi>] من النوع [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]
   </li>
 </ul>
 
 <p>يمكن تمثيل هذه الآلية بيانيًا على النحو التالي:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004C7000001DEC310E746.png" width="612" height="239" style="display:inline-block; margin:4px;width:16.18cm;height:6.324cm;" class="odt-zoomable" data-zoom-src="images/10000000000004C7000001DEC310E746.png" /></td></tr></table>
 
-<p>دعونا نستعرض الهيكل الأساسي لفئة [ArticlesManagerWithDataBase]:</p>
+<p>دعونا نستعرض الهيكل الأساسي لفئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-21-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-21-3"> 3</a></span>
@@ -1248,8 +1250,8 @@
 <a id="__codelineno-21-11" name="__codelineno-21-11"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-21-12" name="__codelineno-21-12"></a><span class="w">  </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>بمجرد أن ينتهي Spring من إنشاء العناصر الفردية، يصبح لدينا كائن من النوع [ArticlesManagerWithDataBase] يتم تهيئة حقل [articlesDao] الخاص به دون أن يعرف كيف. نقول إننا قد حقننا تبعية في كائن [ArticlesManagerWithDataBase]. ونقول أيضًا إننا قمنا بعكس التحكم: لم يعد كائن [ArticlesManagerWithDataBase] هو الذي يأخذ زمام المبادرة لإنشاء الكائن الذي ينفذ واجهة [IArticlesDao] التي يحتاجها؛ بل أصبح التطبيق ذو المستوى الأعلى (عند تهيئته) هو الذي يتولى إنشاء جميع الكائنات التي يحتاجها من خلال إدارة الترابطات فيما بينها.</p>
-<p>الميزة الرئيسية لتكوين الكائن الفردي [ArticlesManagerWithDataBase] عبر ملف Spring هي أنه يمكننا الآن تغيير فئة التنفيذ المطابقة لحقل [articlesDao] في فئة [ArticlesManagerWithDataBase] دون تعديل كودها. كل ما نحتاج إلى فعله هو تغيير اسم الفئة في تعريف حبة [articlesDao] في ملف Spring:</p>
+<p>بمجرد أن ينتهي <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> من إنشاء العناصر الفردية، يصبح لدينا كائن من النوع [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] يتم تهيئة حقل [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] الخاص به دون أن يعرف كيف. نقول إننا قد حقننا تبعية في كائن [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>]. ونقول أيضًا إننا قمنا بعكس التحكم: لم يعد كائن [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] هو الذي يأخذ زمام المبادرة لإنشاء الكائن الذي ينفذ واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>] التي يحتاجها؛ بل أصبح التطبيق ذو المستوى الأعلى (عند تهيئته) هو الذي يتولى إنشاء جميع الكائنات التي يحتاجها من خلال إدارة الترابطات فيما بينها.</p>
+<p>الميزة الرئيسية لتكوين الكائن الفردي [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] عبر ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> هي أنه يمكننا الآن تغيير فئة التنفيذ المطابقة لحقل [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] في فئة [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] دون تعديل كودها. كل ما نحتاج إلى فعله هو تغيير اسم الفئة في تعريف حبة [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] في ملف <bdi dir="ltr" class="odt-ltr-term">Spring:</bdi></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>    &lt;bean id=&quot;articlesDao&quot; class=&quot;istia.st.articles.dao.ArticlesDaoPlainJdbc&quot;&gt;
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>...
 <a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    &lt;/bean&gt;
@@ -1259,8 +1261,8 @@
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>...
 <a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    &lt;/bean&gt;
 </code></pre></div>
-<p>سيعمل bean [ArticlesManagerWithDataBase] مع فئة الوصول إلى البيانات الجديدة هذه دون أن يدرك ذلك.</p>
-<h2 id="23-spring-ioc">2.3. <span style="color: #4f81bd">تطبيق Spring IoC عمليًا</span></h2>
+<p>سيعمل <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">ArticlesManagerWithDataBase</bdi>] مع فئة الوصول إلى البيانات الجديدة هذه دون أن يدرك ذلك.</p>
+<h2 id="23-spring-ioc">2.3. <span style="color: #4f81bd">تطبيق <bdi dir="ltr" class="odt-ltr-term">Spring IoC</bdi> عمليًا</span></h2>
 <h3 id="231-1">2.3.1. <span style="color: #4f81bd">المثال 1</span></h3>
 <p>لنأخذ الفئة التالية بعين الاعتبار:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1"> 1</a></span>
@@ -1341,15 +1343,15 @@
 <ul>
   <li>حقلين خاصين، <b>الاسم والعمر</b>
   </li>
-  <li>طرق getter و setter لهذين الحقلين
+  <li>طرق <bdi dir="ltr" class="odt-ltr-term">getter</bdi> و <bdi dir="ltr" class="odt-ltr-term">setter</bdi> لهذين الحقلين
   </li>
-  <li>طريقة <b>toString </b>لاسترداد قيمة كائن [Person] كسلسلة
+  <li>طريقة <b><bdi dir="ltr" class="odt-ltr-term">toString</bdi> </b>لاسترداد قيمة كائن [<bdi dir="ltr" class="odt-ltr-term">Person</bdi>] كسلسلة
   </li>
-  <li>طريقة <b>init </b>التي سيتم استدعاؤها بواسطة Spring عند إنشاء الكائن، وطريقة <b>close </b>التي سيتم استدعاؤها عند تدمير الكائن
+  <li>طريقة <b><bdi dir="ltr" class="odt-ltr-term">init</bdi> </b>التي سيتم استدعاؤها بواسطة <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> عند إنشاء الكائن، وطريقة <b><bdi dir="ltr" class="odt-ltr-term">close</bdi> </b>التي سيتم استدعاؤها عند تدمير الكائن
   </li>
 </ul>
 
-<p>لإنشاء كائنات من النوع [Person]، سنستخدم ملف Spring التالي:</p>
+<p>لإنشاء كائنات من النوع [<bdi dir="ltr" class="odt-ltr-term">Person</bdi>]، سنستخدم ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> التالي:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-25-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-25-3"> 3</a></span>
@@ -1396,17 +1398,17 @@
 <a id="__codelineno-25-22" name="__codelineno-25-22"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-25-23" name="__codelineno-25-23"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>سيُسمى هذا الملف <strong>config.xml</strong>.</p>
+<p>سيُسمى هذا الملف <strong><bdi dir="ltr" class="odt-ltr-term">config.xml</bdi></strong>.</p>
 <ul>
-  <li>وهو يحدد حبتين بمفاتيح &quot;person1&quot; و&quot;person2&quot; من النوع [Person]
+  <li>وهو يحدد حبتين بمفاتيح &quot;<bdi dir="ltr" class="odt-ltr-term">person1</bdi>&quot; و&quot;<bdi dir="ltr" class="odt-ltr-term">person2</bdi>&quot; من النوع [<bdi dir="ltr" class="odt-ltr-term">Person</bdi>]
   </li>
-  <li>يقوم بتهيئة الحقول [name, age] لكل شخص
+  <li>يقوم بتهيئة الحقول [<bdi dir="ltr" class="odt-ltr-term">name</bdi>, <bdi dir="ltr" class="odt-ltr-term">age</bdi>] لكل شخص
   </li>
-  <li>ويحدد الطرق التي سيتم استدعاؤها أثناء الإنشاء الأولي للكائن [init-method] وأثناء إتلاف الكائن [destroy-method]
+  <li>ويحدد الطرق التي سيتم استدعاؤها أثناء الإنشاء الأولي للكائن [<bdi dir="ltr" class="odt-ltr-term">init-method</bdi>] وأثناء إتلاف الكائن [<bdi dir="ltr" class="odt-ltr-term">destroy-method</bdi>]
   </li>
 </ul>
 
-<p>في اختباراتنا، سنستخدم فئة اختبار JUnit واحدة سنقوم بإضافة طرق إليها تباعًا. وستكون النسخة الأولى من هذه الفئة على النحو التالي:</p>
+<p>في اختباراتنا، سنستخدم فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> واحدة سنقوم بإضافة طرق إليها تباعًا. وستكون النسخة الأولى من هذه الفئة على النحو التالي:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-26-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-26-3"> 3</a></span>
@@ -1465,41 +1467,41 @@
 </code></pre></div></td></tr></table></div>
 <p>تعليقات:</p>
 <ul>
-  <li>لاسترداد الحبوب المحددة في ملف [config.xml]، نستخدم كائنًا من نوع [ListableBeanFactory]. هناك أنواع أخرى من الكائنات التي تسمح بالوصول إلى الحبوب. يتم الحصول على كائن [ListableBeanFactory] في طريقة [setUp] لفئة الاختبار وتخزينه في متغير خاص. وبالتالي سيكون متاحًا لجميع طرق الاختبار.
+  <li>لاسترداد الحبوب المحددة في ملف [<bdi dir="ltr" class="odt-ltr-term">config.xml</bdi>]، نستخدم كائنًا من نوع [<bdi dir="ltr" class="odt-ltr-term">ListableBeanFactory</bdi>]. هناك أنواع أخرى من الكائنات التي تسمح بالوصول إلى الحبوب. يتم الحصول على كائن [<bdi dir="ltr" class="odt-ltr-term">ListableBeanFactory</bdi>] في طريقة [<bdi dir="ltr" class="odt-ltr-term">setUp</bdi>] لفئة الاختبار وتخزينه في متغير خاص. وبالتالي سيكون متاحًا لجميع طرق الاختبار.
   </li>
-  <li>سيتم وضع ملف [config.xml] في [ClassPath] للتطبيق، أي في أحد الدلائل التي تبحث فيها آلة Java الافتراضية عندما تبحث عن فئة يشير إليها التطبيق. يُستخدم كائن [ClassPathResource] للبحث عن مورد في [ClassPath] للتطبيق، وهو في هذه الحالة ملف [config.xml].
+  <li>سيتم وضع ملف [<bdi dir="ltr" class="odt-ltr-term">config.xml</bdi>] في [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] للتطبيق، أي في أحد الدلائل التي تبحث فيها آلة <bdi dir="ltr" class="odt-ltr-term">Java</bdi> الافتراضية عندما تبحث عن فئة يشير إليها التطبيق. يُستخدم كائن [<bdi dir="ltr" class="odt-ltr-term">ClassPathResource</bdi>] للبحث عن مورد في [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] للتطبيق، وهو في هذه الحالة ملف [<bdi dir="ltr" class="odt-ltr-term">config.xml</bdi>].
   </li>
-  <li>يمكن لـ Spring استخدام ملفات التكوين بتنسيقات مختلفة. يُستخدم الكائن [XmlBeanFactory] لتحليل ملف تكوين بتنسيق XML.
+  <li>يمكن لـ <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> استخدام ملفات التكوين بتنسيقات مختلفة. يُستخدم الكائن [<bdi dir="ltr" class="odt-ltr-term">XmlBeanFactory</bdi>] لتحليل ملف تكوين بتنسيق <bdi dir="ltr" class="odt-ltr-term">XML.</bdi>
   </li>
-  <li>تؤدي معالجة ملف Spring إلى إرجاع كائن من النوع [ListableBeanFactory]، وهو هنا الكائن <b>bf</b>. باستخدام هذا الكائن، يتم الحصول على bean المحدد بالمفتاح <b>C </b>عبر <b>bf.getBean(C)</b>.
+  <li>تؤدي معالجة ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> إلى إرجاع كائن من النوع [<bdi dir="ltr" class="odt-ltr-term">ListableBeanFactory</bdi>]، وهو هنا الكائن <b><bdi dir="ltr" class="odt-ltr-term">bf</bdi></b>. باستخدام هذا الكائن، يتم الحصول على <bdi dir="ltr" class="odt-ltr-term">bean</bdi> المحدد بالمفتاح <b><bdi dir="ltr" class="odt-ltr-term">C</bdi> </b>عبر <b><bdi dir="ltr" class="odt-ltr-term">bf.getBean</bdi>(<bdi dir="ltr" class="odt-ltr-term">C</bdi>)</b>.
   </li>
-  <li>تسترد الطريقة [test1] قيم الحبوب ذات المفاتيح &quot;person1&quot; و &quot;person2&quot; وتعرضها.
+  <li>تسترد الطريقة [<bdi dir="ltr" class="odt-ltr-term">test1</bdi>] قيم الحبوب ذات المفاتيح &quot;<bdi dir="ltr" class="odt-ltr-term">person1</bdi>&quot; و &quot;<bdi dir="ltr" class="odt-ltr-term">person2</bdi>&quot; وتعرضها.
   </li>
 </ul>
 
-<p>فيما يلي هيكل مشروع Eclipse لتطبيقنا:</p>
+<p>فيما يلي هيكل مشروع <bdi dir="ltr" class="odt-ltr-term">Eclipse</bdi> لتطبيقنا:</p>
 <p><img src="images/10000000000000D5000000D01EFFD79D.png" width="213" height="208" style="width:5.636cm;height:5.503cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D5000000D01EFFD79D.png" /></p>
 <p>تعليقات:</p>
 <ul>
-  <li>يحتوي المجلد [src] على شفرة المصدر. ستنتقل الشفرة المُجمَّعة إلى مجلد [bin] غير الظاهر هنا.
+  <li>يحتوي المجلد [<bdi dir="ltr" class="odt-ltr-term">src</bdi>] على شفرة المصدر. ستنتقل الشفرة المُجمَّعة إلى مجلد [<bdi dir="ltr" class="odt-ltr-term">bin</bdi>] غير الظاهر هنا.
   </li>
-  <li>يوجد ملف [config.xml] في جذر المجلد [src]. يقوم بناء المشروع بنسخه تلقائيًا إلى المجلد [bin]، الذي يعد جزءًا من [ClassPath] للتطبيق. وهذا هو المكان الذي يبحث فيه كائن [ClassPathResource] عنه.
+  <li>يوجد ملف [<bdi dir="ltr" class="odt-ltr-term">config.xml</bdi>] في جذر المجلد [<bdi dir="ltr" class="odt-ltr-term">src</bdi>]. يقوم بناء المشروع بنسخه تلقائيًا إلى المجلد [<bdi dir="ltr" class="odt-ltr-term">bin</bdi>]، الذي يعد جزءًا من [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] للتطبيق. وهذا هو المكان الذي يبحث فيه كائن [<bdi dir="ltr" class="odt-ltr-term">ClassPathResource</bdi>] عنه.
   </li>
-  <li>يحتوي المجلد [lib] على ثلاث مكتبات Java مطلوبة للتطبيق:
+  <li>يحتوي المجلد [<bdi dir="ltr" class="odt-ltr-term">lib</bdi>] على ثلاث مكتبات <bdi dir="ltr" class="odt-ltr-term">Java</bdi> مطلوبة للتطبيق:
     <ol>
         <ul>
-          <li><b>commons-logging.jar </b>و <b>spring-core.jar </b>لفئات Spring
+          <li><b><bdi dir="ltr" class="odt-ltr-term">commons-logging.jar</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">spring-core.jar</bdi> </b>لفئات <bdi dir="ltr" class="odt-ltr-term">Spring</bdi>
           </li>
-          <li><b>junit.jar </b>لفئات JUnit
+          <li><b><bdi dir="ltr" class="odt-ltr-term">junit.jar</bdi> </b>لفئات <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi>
           </li>
         </ul>
     </ol>
   </li>
-  <li>يعد المجلد [lib] أيضًا جزءًا من [ClassPath] للتطبيق
+  <li>يعد المجلد [<bdi dir="ltr" class="odt-ltr-term">lib</bdi>] أيضًا جزءًا من [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] للتطبيق
   </li>
 </ul>
 
-<p>يؤدي تنفيذ طريقة [test1] لاختبار JUnit إلى النتائج التالية:</p>
+<p>يؤدي تنفيذ طريقة [<bdi dir="ltr" class="odt-ltr-term">test1</bdi>] لاختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> إلى النتائج التالية:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-27-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-27-3"> 3</a></span>
@@ -1524,9 +1526,9 @@
 </code></pre></div></td></tr></table></div>
 <p>تعليقات:</p>
 <ul>
-  <li>يسجل Spring عددًا من الأحداث باستخدام مكتبة [commons-logging.jar]. تساعدنا هذه السجلات على فهم كيفية عمل Spring بشكل أفضل.
+  <li>يسجل <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> عددًا من الأحداث باستخدام مكتبة [<bdi dir="ltr" class="odt-ltr-term">commons-logging.jar</bdi>]. تساعدنا هذه السجلات على فهم كيفية عمل <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> بشكل أفضل.
   </li>
-  <li>تم تحميل ملف [config.xml] ثم معالجته
+  <li>تم تحميل ملف [<bdi dir="ltr" class="odt-ltr-term">config.xml</bdi>] ثم معالجته
   </li>
   <li>العملية*
   </li>
@@ -1534,7 +1536,7 @@
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>Personne personne1 = (Personne) bf.getBean(&quot;personne1&quot;);
 </code></pre></div>
-<p>أدى ذلك إلى إنشاء كائن [person1]. يمكننا الاطلاع على سجل Spring المتعلق بذلك. ونظرًا لأننا كتبنا [init-method=&quot;init&quot;] في تعريف كائن [person1]، فقد تم تنفيذ طريقة [init] الخاصة بكائن [Person] الذي تم إنشاؤه. ويتم عرض الرسالة المقابلة.</p>
+<p>أدى ذلك إلى إنشاء كائن [<bdi dir="ltr" class="odt-ltr-term">person1</bdi>]. يمكننا الاطلاع على سجل <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> المتعلق بذلك. ونظرًا لأننا كتبنا [<bdi dir="ltr" class="odt-ltr-term">init-method</bdi>=&quot;<bdi dir="ltr" class="odt-ltr-term">init</bdi>&quot;] في تعريف كائن [<bdi dir="ltr" class="odt-ltr-term">person1</bdi>]، فقد تم تنفيذ طريقة [<bdi dir="ltr" class="odt-ltr-term">init</bdi>] الخاصة بكائن [<bdi dir="ltr" class="odt-ltr-term">Person</bdi>] الذي تم إنشاؤه. ويتم عرض الرسالة المقابلة.</p>
 <ul>
   <li>العملية
   </li>
@@ -1542,9 +1544,9 @@
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;personne1=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personne1</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 </code></pre></div>
-<p>عرضت قيمة الكائن [Person] الذي تم إنشاؤه.</p>
+<p>عرضت قيمة الكائن [<bdi dir="ltr" class="odt-ltr-term">Person</bdi>] الذي تم إنشاؤه.</p>
 <ul>
-  <li>تحدث نفس الظاهرة مع حبة المفتاح [person2].
+  <li>تحدث نفس الظاهرة مع حبة المفتاح [<bdi dir="ltr" class="odt-ltr-term">person2</bdi>].
   </li>
   <li>العملية الأخيرة
   </li>
@@ -1553,15 +1555,15 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="w">    </span><span class="n">personne2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Personne</span><span class="p">)</span><span class="w"> </span><span class="n">bf</span><span class="p">.</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;personne2&quot;</span><span class="p">);</span>
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;personne2=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personne2</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 </code></pre></div>
-<p>لم يؤد ذلك إلى إنشاء كائن جديد من النوع [Person]. لو كان الأمر كذلك، لتم عرض الطريقة [init]، وهو ما لم يحدث هنا. هذا هو مبدأ <strong>singleton</strong>. بشكل افتراضي، يقوم Spring بإنشاء مثيل واحد فقط من beans في ملف التكوين الخاص به. إنها خدمة مرجعية للكائنات. إذا طُلبت مرجعية لكائن لم يتم إنشاؤه بعد، فإنه يقوم بإنشائه وإرجاع مرجعية. إذا كان الكائن قد تم إنشاؤه بالفعل، فإن Spring يقوم ببساطة بإرجاع مرجعية إليه.</p>
+<p>لم يؤد ذلك إلى إنشاء كائن جديد من النوع [<bdi dir="ltr" class="odt-ltr-term">Person</bdi>]. لو كان الأمر كذلك، لتم عرض الطريقة [<bdi dir="ltr" class="odt-ltr-term">init</bdi>]، وهو ما لم يحدث هنا. هذا هو مبدأ <strong><bdi dir="ltr" class="odt-ltr-term">singleton</bdi></strong>. بشكل افتراضي، يقوم <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> بإنشاء مثيل واحد فقط من <bdi dir="ltr" class="odt-ltr-term">beans</bdi> في ملف التكوين الخاص به. إنها خدمة مرجعية للكائنات. إذا طُلبت مرجعية لكائن لم يتم إنشاؤه بعد، فإنه يقوم بإنشائه وإرجاع مرجعية. إذا كان الكائن قد تم إنشاؤه بالفعل، فإن <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> يقوم ببساطة بإرجاع مرجعية إليه.</p>
 <ul>
-  <li>لاحظ أنه لا يوجد أثر لطريقة [close] للكائن [Person]، على الرغم من أننا كتبنا [destroy-method=close] في تعريف bean. من الممكن أن يتم تنفيذ هذه الطريقة فقط عندما يتم استرداد الذاكرة التي يشغلها الكائن بواسطة أداة جمع القمامة. بحلول الوقت الذي يحدث فيه ذلك، يكون التطبيق قد انتهى بالفعل، ولا يكون للكتابة على الشاشة أي تأثير. يتعين التحقق من ذلك.
+  <li>لاحظ أنه لا يوجد أثر لطريقة [<bdi dir="ltr" class="odt-ltr-term">close</bdi>] للكائن [<bdi dir="ltr" class="odt-ltr-term">Person</bdi>]، على الرغم من أننا كتبنا [<bdi dir="ltr" class="odt-ltr-term">destroy-method</bdi>=<bdi dir="ltr" class="odt-ltr-term">close</bdi>] في تعريف <bdi dir="ltr" class="odt-ltr-term">bean.</bdi> من الممكن أن يتم تنفيذ هذه الطريقة فقط عندما يتم استرداد الذاكرة التي يشغلها الكائن بواسطة أداة جمع القمامة. بحلول الوقت الذي يحدث فيه ذلك، يكون التطبيق قد انتهى بالفعل، ولا يكون للكتابة على الشاشة أي تأثير. يتعين التحقق من ذلك.
   </li>
 </ul>
 
-<p>الآن بعد أن غطينا أساسيات تكوين Spring، سنتمكن من المضي قدمًا في شرحنا بسرعة أكبر قليلاً.</p>
+<p>الآن بعد أن غطينا أساسيات تكوين <bdi dir="ltr" class="odt-ltr-term">Spring</bdi>، سنتمكن من المضي قدمًا في شرحنا بسرعة أكبر قليلاً.</p>
 <h3 id="232-2">2.3.2. <span style="color: #4f81bd">المثال 2</span></h3>
-<p>لننظر إلى فئة [Car] الجديدة التالية:</p>
+<p>لننظر إلى فئة [<bdi dir="ltr" class="odt-ltr-term">Car</bdi>] الجديدة التالية:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-31-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-31-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-31-3"> 3</a></span>
@@ -1682,15 +1684,15 @@
 </code></pre></div></td></tr></table></div>
 <p>تحتوي الفئة على:</p>
 <ul>
-  <li>ثلاثة حقول خاصة: <b>type </b>و <b>make </b>و <b>owner</b>. يمكن تهيئة هذه الحقول وقراءتها باستخدام طرق <b>get </b>و <b>set </b>العامة. كما يمكن تهيئتها باستخدام منشئ<b> Car(String, String, Person)</b>. تحتوي الفئة أيضًا على منشئ بدون حجج ليتوافق مع معيار JavaBean.
+  <li>ثلاثة حقول خاصة: <b><bdi dir="ltr" class="odt-ltr-term">type</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">make</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">owner</bdi></b>. يمكن تهيئة هذه الحقول وقراءتها باستخدام طرق <b><bdi dir="ltr" class="odt-ltr-term">get</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">set</bdi> </b>العامة. كما يمكن تهيئتها باستخدام منشئ<b> <bdi dir="ltr" class="odt-ltr-term">Car</bdi>(<bdi dir="ltr" class="odt-ltr-term">String</bdi>, <bdi dir="ltr" class="odt-ltr-term">String</bdi>, <bdi dir="ltr" class="odt-ltr-term">Person</bdi>)</b>. تحتوي الفئة أيضًا على منشئ بدون حجج ليتوافق مع معيار <bdi dir="ltr" class="odt-ltr-term">JavaBean.</bdi>
   </li>
-  <li>طريقة <b>toString </b>لاسترداد قيمة كائن [Car] كسلسلة
+  <li>طريقة <b><bdi dir="ltr" class="odt-ltr-term">toString</bdi> </b>لاسترداد قيمة كائن [<bdi dir="ltr" class="odt-ltr-term">Car</bdi>] كسلسلة
   </li>
-  <li>طريقة <b>init </b>التي سيتم استدعاؤها بواسطة Spring فور إنشاء الكائن، وطريقة <b>close </b>التي سيتم استدعاؤها عند تدمير الكائن
+  <li>طريقة <b><bdi dir="ltr" class="odt-ltr-term">init</bdi> </b>التي سيتم استدعاؤها بواسطة <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> فور إنشاء الكائن، وطريقة <b><bdi dir="ltr" class="odt-ltr-term">close</bdi> </b>التي سيتم استدعاؤها عند تدمير الكائن
   </li>
 </ul>
 
-<p>لإنشاء كائنات من النوع [Car]، سنستخدم ملف Spring [<strong>config.xml</strong>] التالي:</p>
+<p>لإنشاء كائنات من النوع [<bdi dir="ltr" class="odt-ltr-term">Car</bdi>]، سنستخدم ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> [<strong><bdi dir="ltr" class="odt-ltr-term">config.xml</bdi></strong>] التالي:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-32-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-32-3"> 3</a></span>
@@ -1761,7 +1763,7 @@
 <a id="__codelineno-32-34" name="__codelineno-32-34"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-32-35" name="__codelineno-32-35"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>يضيف هذا الملف مكونًا (bean) بالمفتاح &quot;car1&quot; من النوع [Car] إلى التعريفات السابقة. لتهيئة هذا المكون، كان بإمكاننا كتابة:</p>
+<p>يضيف هذا الملف مكونًا (<bdi dir="ltr" class="odt-ltr-term">bean</bdi>) بالمفتاح &quot;<bdi dir="ltr" class="odt-ltr-term">car1</bdi>&quot; من النوع [<bdi dir="ltr" class="odt-ltr-term">Car</bdi>] إلى التعريفات السابقة. لتهيئة هذا المكون، كان بإمكاننا كتابة:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-33-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-33-3"> 3</a></span>
@@ -1786,8 +1788,8 @@
 <a id="__codelineno-33-11" name="__codelineno-33-11"></a>        &lt;/property&gt;
 <a id="__codelineno-33-12" name="__codelineno-33-12"></a>    &lt;/bean&gt;
 </code></pre></div></td></tr></table></div>
-<p>بدلاً من اختيار الطريقة التي تم عرضها سابقًا، اخترنا هنا استخدام منشئ الفئة <strong>Car(String, String, Person)</strong>. بالإضافة إلى ذلك، يحدد bean [car1] الطريقة التي سيتم استدعاؤها أثناء الإنشاء الأولي للكائن [init-method] والطريقة التي سيتم استدعاؤها أثناء تدمير الكائن [destroy-method].</p>
-<p>لإجراء اختباراتنا، سنستخدم فئة اختبار JUnit التي تم عرضها مسبقًا، مع إضافة الطريقة [test2] التالية إليها:</p>
+<p>بدلاً من اختيار الطريقة التي تم عرضها سابقًا، اخترنا هنا استخدام منشئ الفئة <strong><bdi dir="ltr" class="odt-ltr-term">Car</bdi>(<bdi dir="ltr" class="odt-ltr-term">String</bdi>, <bdi dir="ltr" class="odt-ltr-term">String</bdi>, <bdi dir="ltr" class="odt-ltr-term">Person</bdi>)</strong>. بالإضافة إلى ذلك، يحدد <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">car1</bdi>] الطريقة التي سيتم استدعاؤها أثناء الإنشاء الأولي للكائن [<bdi dir="ltr" class="odt-ltr-term">init-method</bdi>] والطريقة التي سيتم استدعاؤها أثناء تدمير الكائن [<bdi dir="ltr" class="odt-ltr-term">destroy-method</bdi>].</p>
+<p>لإجراء اختباراتنا، سنستخدم فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> التي تم عرضها مسبقًا، مع إضافة الطريقة [<bdi dir="ltr" class="odt-ltr-term">test2</bdi>] التالية إليها:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-34-1">1</a></span>
 <span class="normal"><a href="#__codelineno-34-2">2</a></span>
 <span class="normal"><a href="#__codelineno-34-3">3</a></span>
@@ -1798,8 +1800,8 @@
 <a id="__codelineno-34-4" name="__codelineno-34-4"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Voiture1=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Voiture1</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 <a id="__codelineno-34-5" name="__codelineno-34-5"></a><span class="w">  </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>تسترد الطريقة [test2] حبة [car1] وتعرضها.</p>
-<p>تظل بنية مشروع Eclipse كما هي في الاختبار السابق. يؤدي تنفيذ طريقة [test2] في اختبار JUnit إلى النتائج التالية:</p>
+<p>تسترد الطريقة [<bdi dir="ltr" class="odt-ltr-term">test2</bdi>] حبة [<bdi dir="ltr" class="odt-ltr-term">car1</bdi>] وتعرضها.</p>
+<p>تظل بنية مشروع <bdi dir="ltr" class="odt-ltr-term">Eclipse</bdi> كما هي في الاختبار السابق. يؤدي تنفيذ طريقة [<bdi dir="ltr" class="odt-ltr-term">test2</bdi>] في اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> إلى النتائج التالية:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-35-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-35-3"> 3</a></span>
@@ -1824,23 +1826,23 @@
 </code></pre></div></td></tr></table></div>
 <p>تعليقات:</p>
 <ol>
-  <li>تطلب طريقة [test2] مرجعًا إلى حبة [car1]
+  <li>تطلب طريقة [<bdi dir="ltr" class="odt-ltr-term">test2</bdi>] مرجعًا إلى حبة [<bdi dir="ltr" class="odt-ltr-term">car1</bdi>]
   </li>
-  <li>السطر 4: يبدأ Spring في إنشاء حبة [car1] لأن هذه الحبة لم يتم إنشاؤها بعد (singleton)
+  <li>السطر 4: يبدأ <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> في إنشاء حبة [<bdi dir="ltr" class="odt-ltr-term">car1</bdi>] لأن هذه الحبة لم يتم إنشاؤها بعد (<bdi dir="ltr" class="odt-ltr-term">singleton</bdi>)
   </li>
-  <li>السطر 6: نظرًا لأن bean [car1] يشير إلى bean [person2]، يتم إنشاء bean الأخير بدوره
+  <li>السطر 6: نظرًا لأن <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">car1</bdi>] يشير إلى <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">person2</bdi>]، يتم إنشاء <bdi dir="ltr" class="odt-ltr-term">bean</bdi> الأخير بدوره
   </li>
-  <li>السطر 7: تم إنشاء bean [person2]. ثم يتم تنفيذ طريقة [init] الخاصة به.
+  <li>السطر 7: تم إنشاء <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">person2</bdi>]. ثم يتم تنفيذ طريقة [<bdi dir="ltr" class="odt-ltr-term">init</bdi>] الخاصة به.
   </li>
-  <li>السطر 9: يشير Spring إلى أنه سيستخدم منشئًا لإنشاء bean [car1]
+  <li>السطر 9: يشير <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> إلى أنه سيستخدم منشئًا لإنشاء <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">car1</bdi>]
   </li>
-  <li>السطر 10: تم إنشاء bean [car1]. ثم يتم تنفيذ طريقة [init] الخاصة به.
+  <li>السطر 10: تم إنشاء <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">car1</bdi>]. ثم يتم تنفيذ طريقة [<bdi dir="ltr" class="odt-ltr-term">init</bdi>] الخاصة به.
   </li>
-  <li>السطر 11: تعرض طريقة [test2] قيمة الكائن [car1]
+  <li>السطر 11: تعرض طريقة [<bdi dir="ltr" class="odt-ltr-term">test2</bdi>] قيمة الكائن [<bdi dir="ltr" class="odt-ltr-term">car1</bdi>]
   </li>
 </ol>
 <h3 id="233-3">2.3.3. <span style="color: #4f81bd">المثال 3</span></h3>
-<p>نقدم الفئة الجديدة التالية [PersonGroup]:</p>
+<p>نقدم الفئة الجديدة التالية [<bdi dir="ltr" class="odt-ltr-term">PersonGroup</bdi>]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-36-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-36-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-36-3"> 3</a></span>
@@ -1928,10 +1930,10 @@
 <a id="__codelineno-36-43" name="__codelineno-36-43"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <p>عضواها الخاصان هما:</p>
-<p><strong>members</strong>: مصفوفة من الأشخاص الأعضاء في المجموعة</p>
+<p><strong><bdi dir="ltr" class="odt-ltr-term">members</bdi></strong>: مصفوفة من الأشخاص الأعضاء في المجموعة</p>
 <p><strong>مجموعات العمل</strong>: قاموس يربط كل شخص بمجموعة عمل</p>
-<p>لاحظ هنا أن فئة [PeopleGroup] لا تحدد منشئًا بدون وسيطة ليتوافق مع معيار JavaBean. تذكر أنه في حالة عدم وجود أي منشئ، يوجد منشئ &quot;افتراضي&quot;، وهو المنشئ بدون وسيطة الذي لا يقوم بأي شيء.</p>
-<p>الهدف هنا هو توضيح كيف تسمح Spring بتهيئة الكائنات المعقدة، مثل تلك التي تحتوي على حقول مصفوفة أو قاموس. نضيف bean جديد إلى ملف Spring [config.xml] السابق:</p>
+<p>لاحظ هنا أن فئة [<bdi dir="ltr" class="odt-ltr-term">PeopleGroup</bdi>] لا تحدد منشئًا بدون وسيطة ليتوافق مع معيار <bdi dir="ltr" class="odt-ltr-term">JavaBean.</bdi> تذكر أنه في حالة عدم وجود أي منشئ، يوجد منشئ &quot;افتراضي&quot;، وهو المنشئ بدون وسيطة الذي لا يقوم بأي شيء.</p>
+<p>الهدف هنا هو توضيح كيف تسمح <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> بتهيئة الكائنات المعقدة، مثل تلك التي تحتوي على حقول مصفوفة أو قاموس. نضيف <bdi dir="ltr" class="odt-ltr-term">bean</bdi> جديد إلى ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> [<bdi dir="ltr" class="odt-ltr-term">config.xml</bdi>] السابق:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-37-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-37-3"> 3</a></span>
@@ -1971,13 +1973,13 @@
 <a id="__codelineno-37-19" name="__codelineno-37-19"></a>    &lt;/bean&gt;
 </code></pre></div></td></tr></table></div>
 <ol>
-  <li>تسمح لك علامة &lt;<b>list</b>&gt; بتهيئة حقل من نوع المصفوفة أو حقل ينفذ واجهة <b>List </b>بقيم مختلفة.
+  <li>تسمح لك علامة &lt;<b><bdi dir="ltr" class="odt-ltr-term">list</bdi></b>&gt; بتهيئة حقل من نوع المصفوفة أو حقل ينفذ واجهة <b><bdi dir="ltr" class="odt-ltr-term">List</bdi> </b>بقيم مختلفة.
   </li>
-  <li>تسمح لك العلامة &lt;<b>map</b>&gt; بالقيام بنفس الشيء مع حقل ينفذ واجهة <b>Map</b>
+  <li>تسمح لك العلامة &lt;<b><bdi dir="ltr" class="odt-ltr-term">map</bdi></b>&gt; بالقيام بنفس الشيء مع حقل ينفذ واجهة <b><bdi dir="ltr" class="odt-ltr-term">Map</bdi></b>
   </li>
 </ol>
 
-<p>في اختباراتنا، سنستخدم فئة اختبار JUnit التي تم عرضها سابقًا، مع إضافة الطريقة [test3] التالية إليها:</p>
+<p>في اختباراتنا، سنستخدم فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> التي تم عرضها سابقًا، مع إضافة الطريقة [<bdi dir="ltr" class="odt-ltr-term">test3</bdi>] التالية إليها:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-38-1">1</a></span>
 <span class="normal"><a href="#__codelineno-38-2">2</a></span>
 <span class="normal"><a href="#__codelineno-38-3">3</a></span>
@@ -1988,8 +1990,8 @@
 <a id="__codelineno-38-4" name="__codelineno-38-4"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;groupe1=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">groupe1</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 <a id="__codelineno-38-5" name="__codelineno-38-5"></a><span class="w">  </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>تسترد الطريقة [test3] حبة [groupe1] وتعرضها.</p>
-<p>تظل بنية مشروع Eclipse كما هي في الاختبار السابق. يؤدي تنفيذ طريقة [test3] في اختبار JUnit إلى النتائج التالية:</p>
+<p>تسترد الطريقة [<bdi dir="ltr" class="odt-ltr-term">test3</bdi>] حبة [<bdi dir="ltr" class="odt-ltr-term">groupe1</bdi>] وتعرضها.</p>
+<p>تظل بنية مشروع <bdi dir="ltr" class="odt-ltr-term">Eclipse</bdi> كما هي في الاختبار السابق. يؤدي تنفيذ طريقة [<bdi dir="ltr" class="odt-ltr-term">test3</bdi>] في اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> إلى النتائج التالية:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-39-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-39-3"> 3</a></span>
@@ -2016,36 +2018,36 @@
 </code></pre></div></td></tr></table></div>
 <p>تعليقات:</p>
 <ul>
-  <li>تطلب طريقة [test3] مرجعًا إلى حبة [group1]
+  <li>تطلب طريقة [<bdi dir="ltr" class="odt-ltr-term">test3</bdi>] مرجعًا إلى حبة [<bdi dir="ltr" class="odt-ltr-term">group1</bdi>]
   </li>
-  <li>السطر 4: يبدأ Spring في إنشاء هذا الفول
+  <li>السطر 4: يبدأ <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> في إنشاء هذا الفول
   </li>
-  <li>نظرًا لأن bean [group1] يشير إلى bean [person1] و [person2]، يتم إنشاء هذين bean (السطران 6 و 9) ويتم تنفيذ طرق init الخاصة بهما (السطران 7 و 10)
+  <li>نظرًا لأن <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">group1</bdi>] يشير إلى <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">person1</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">person2</bdi>]، يتم إنشاء هذين <bdi dir="ltr" class="odt-ltr-term">bean</bdi> (السطران 6 و 9) ويتم تنفيذ طرق <bdi dir="ltr" class="odt-ltr-term">init</bdi> الخاصة بهما (السطران 7 و 10)
   </li>
-  <li>السطر 11: تم إنشاء bean [group1]. يتم الآن تنفيذ طريقة [init] الخاصة به.
+  <li>السطر 11: تم إنشاء <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">group1</bdi>]. يتم الآن تنفيذ طريقة [<bdi dir="ltr" class="odt-ltr-term">init</bdi>] الخاصة به.
   </li>
-  <li>السطر 12: العرض المطلوب بواسطة طريقة [test3].
+  <li>السطر 12: العرض المطلوب بواسطة طريقة [<bdi dir="ltr" class="odt-ltr-term">test3</bdi>].
   </li>
 </ul>
 
-<h2 id="24-spring">2.4. <span style="color: #4f81bd">Spring لتكوين تطبيقات الويب ثلاثية الطبقات</span></h2>
+<h2 id="24-spring">2.4. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">Spring</bdi> لتكوين تطبيقات الويب ثلاثية الطبقات</span></h2>
 <h3 id="241">2.4.1. <span style="color: #4f81bd">البنية العامة للتطبيق</span></h3>
 <p>نريد إنشاء تطبيق ثلاثي المستويات بالهيكل التالي:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006400000010355E55B59.png" width="680" height="110" style="display:inline-block; margin:4px;width:17.997cm;height:2.912cm;" class="odt-zoomable" data-zoom-src="images/10000000000006400000010355E55B59.png" /></td></tr></table>
 
 <ul>
-  <li>ستصبح الطبقات الثلاث مستقلة عن بعضها البعض من خلال استخدام واجهات Java
+  <li>ستصبح الطبقات الثلاث مستقلة عن بعضها البعض من خلال استخدام واجهات <bdi dir="ltr" class="odt-ltr-term">Java</bdi>
   </li>
-  <li>سيتولى Spring عملية تكامل الطبقات الثلاث
+  <li>سيتولى <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> عملية تكامل الطبقات الثلاث
   </li>
-  <li>سننشئ حزمًا منفصلة لكل طبقة من الطبقات الثلاث، والتي سنسميها <b>Control </b>و <b>Domain </b>و <b>Dao</b>. وستحتوي حزمة إضافية على تطبيقات الاختبار.
+  <li>سننشئ حزمًا منفصلة لكل طبقة من الطبقات الثلاث، والتي سنسميها <b><bdi dir="ltr" class="odt-ltr-term">Control</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">Domain</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">Dao</bdi></b>. وستحتوي حزمة إضافية على تطبيقات الاختبار.
   </li>
 </ul>
 
-<p>قد تكون بنية التطبيق في Eclipse كما يلي:</p>
+<p>قد تكون بنية التطبيق في <bdi dir="ltr" class="odt-ltr-term">Eclipse</bdi> كما يلي:</p>
 <p><img src="images/10000000000000E8000001B51462EB46.png" width="232" height="437" style="width:6.137cm;height:11.561cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E8000001B51462EB46.png" /></p>
-<h3 id="242-dao">2.4.2. <span style="color: #4f81bd">طبقة الوصول إلى البيانات DAO</span></h3>
-<p>ستقوم طبقة DAO بتنفيذ الواجهة التالية:</p>
+<h3 id="242-dao">2.4.2. <span style="color: #4f81bd">طبقة الوصول إلى البيانات <bdi dir="ltr" class="odt-ltr-term">DAO</bdi></span></h3>
+<p>ستقوم طبقة <bdi dir="ltr" class="odt-ltr-term">DAO</bdi> بتنفيذ الواجهة التالية:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.demo.dao</span><span class="p">;</span>
 <a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>
 <a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">IDao1</span><span class="w"> </span><span class="p">{</span>
@@ -2053,9 +2055,9 @@
 <a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-  <li>اكتب فئتين، <b>Dao1Impl1 </b>و <b>Dao1Impl2، </b>تقومان بتنفيذ واجهة <b>IDao1</b>. ستُرجع الطريقة <b>Dao1Impl1</b>.<b>doSomethingInDaoLayer </b>القيمة a+b، بينما ستُرجع الطريقة <b>Dao1Impl2</b>.<b>doSomethingInDaoLayer </b>القيمة a-b.
+  <li>اكتب فئتين، <b><bdi dir="ltr" class="odt-ltr-term">Dao1Impl1</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">Dao1Impl2</bdi>، </b>تقومان بتنفيذ واجهة <b><bdi dir="ltr" class="odt-ltr-term">IDao1</bdi></b>. ستُرجع الطريقة <b><bdi dir="ltr" class="odt-ltr-term">Dao1Impl1</bdi></b>.<b><bdi dir="ltr" class="odt-ltr-term">doSomethingInDaoLayer</bdi> </b>القيمة <bdi dir="ltr" class="odt-ltr-term">a+b</bdi>، بينما ستُرجع الطريقة <b><bdi dir="ltr" class="odt-ltr-term">Dao1Impl2</bdi></b>.<b><bdi dir="ltr" class="odt-ltr-term">doSomethingInDaoLayer</bdi> </b>القيمة <bdi dir="ltr" class="odt-ltr-term">a-b.</bdi>
   </li>
-  <li>اكتب فئة اختبار JUnit لاختبار الفئتين السابقتين
+  <li>اكتب فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> لاختبار الفئتين السابقتين
   </li>
 </ul>
 <h3 id="243">2.4.3. <span style="color: #4f81bd">طبقة الأعمال</span></h3>
@@ -2067,9 +2069,9 @@
 <a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-  <li>اكتب فئتين، <b>Domain1Impl1 </b>و <b>Domain1Impl2، </b>اللتين تنفذان واجهة <b>IDomain1</b>. ستحتوي هاتان الفئتان على منشئ يأخذ معلمة من النوع <b>IDao1</b>. ستقوم طريقة<b> Domain1Impl1.doSomethingInDomainLayer </b>بزيادة a و b بمقدار واحد، ثم تمرر هاتين المعلمتين إلى طريقة <b>doSomethingInDaoLayer </b>للكائن <b>IDao1</b> المستلم. من ناحية أخرى، ستقوم الطريقة<b> Domain1Impl2.doSomethingInDomainLayer </b>بخفض a و b بمقدار واحد قبل القيام بنفس الشيء.
+  <li>اكتب فئتين، <b><bdi dir="ltr" class="odt-ltr-term">Domain1Impl1</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">Domain1Impl2</bdi>، </b>اللتين تنفذان واجهة <b><bdi dir="ltr" class="odt-ltr-term">IDomain1</bdi></b>. ستحتوي هاتان الفئتان على منشئ يأخذ معلمة من النوع <b><bdi dir="ltr" class="odt-ltr-term">IDao1</bdi></b>. ستقوم طريقة<b> <bdi dir="ltr" class="odt-ltr-term">Domain1Impl1.doSomethingInDomainLayer</bdi> </b>بزيادة <bdi dir="ltr" class="odt-ltr-term">a</bdi> و <bdi dir="ltr" class="odt-ltr-term">b</bdi> بمقدار واحد، ثم تمرر هاتين المعلمتين إلى طريقة <b><bdi dir="ltr" class="odt-ltr-term">doSomethingInDaoLayer</bdi> </b>للكائن <b><bdi dir="ltr" class="odt-ltr-term">IDao1</bdi></b> المستلم. من ناحية أخرى، ستقوم الطريقة<b> <bdi dir="ltr" class="odt-ltr-term">Domain1Impl2.doSomethingInDomainLayer</bdi> </b>بخفض <bdi dir="ltr" class="odt-ltr-term">a</bdi> و <bdi dir="ltr" class="odt-ltr-term">b</bdi> بمقدار واحد قبل القيام بنفس الشيء.
   </li>
-  <li>اكتب فئة اختبار JUnit لاختبار الفئتين السابقتين
+  <li>اكتب فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> لاختبار الفئتين السابقتين
   </li>
 </ul>
 
@@ -2082,25 +2084,25 @@
 <a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-  <li>اكتب فئتين، <b>Control1Impl1 </b>و <b>Control1Impl2، </b>اللتين تنفذان واجهة <b>IControl1</b>. ستحتوي هاتان الفئتان على منشئ يأخذ معلمة من النوع <b>IDomain1</b>. ستقوم طريقة<b> Control1Impl1.doSomethingInControlLayer </b>بزيادة a و b بمقدار واحد، ثم تمرر هاتين المعلمتين إلى طريقة <b>doSomethingInDomainLayer </b>الخاصة بكائن <b>IDomain1</b> المستلم. من ناحية أخرى، ستقوم طريقة<b> </b><b>Control1Impl2.doSomethingInControlLayer </b>بخفض a و b بمقدار واحد قبل القيام بنفس الشيء.
+  <li>اكتب فئتين، <b><bdi dir="ltr" class="odt-ltr-term">Control1Impl1</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">Control1Impl2</bdi>، </b>اللتين تنفذان واجهة <b><bdi dir="ltr" class="odt-ltr-term">IControl1</bdi></b>. ستحتوي هاتان الفئتان على منشئ يأخذ معلمة من النوع <b><bdi dir="ltr" class="odt-ltr-term">IDomain1</bdi></b>. ستقوم طريقة<b> <bdi dir="ltr" class="odt-ltr-term">Control1Impl1.doSomethingInControlLayer</bdi> </b>بزيادة <bdi dir="ltr" class="odt-ltr-term">a</bdi> و <bdi dir="ltr" class="odt-ltr-term">b</bdi> بمقدار واحد، ثم تمرر هاتين المعلمتين إلى طريقة <b><bdi dir="ltr" class="odt-ltr-term">doSomethingInDomainLayer</bdi> </b>الخاصة بكائن <b><bdi dir="ltr" class="odt-ltr-term">IDomain1</bdi></b> المستلم. من ناحية أخرى، ستقوم طريقة<b> </b><b><bdi dir="ltr" class="odt-ltr-term">Control1Impl2.doSomethingInControlLayer</bdi> </b>بخفض <bdi dir="ltr" class="odt-ltr-term">a</bdi> و <bdi dir="ltr" class="odt-ltr-term">b</bdi> بمقدار واحد قبل القيام بنفس الشيء.
   </li>
-  <li>اكتب فئة اختبار JUnit لاختبار الفئتين السابقتين
+  <li>اكتب فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> لاختبار الفئتين السابقتين
   </li>
 </ul>
-<h3 id="245-spring">2.4.5. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">التكامل مع Spring</span></strong></span></h3>
+<h3 id="245-spring">2.4.5. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">التكامل مع <bdi dir="ltr" class="odt-ltr-term">Spring</bdi></span></strong></span></h3>
 <ul>
-  <li>اكتب ملف تكوين Spring يحدد الفئات التي يجب أن تستخدمها كل طبقة من الطبقات الثلاث السابقة
+  <li>اكتب ملف تكوين <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> يحدد الفئات التي يجب أن تستخدمها كل طبقة من الطبقات الثلاث السابقة
   </li>
-  <li>اكتب فئة اختبار JUnit باستخدام تكوينات Spring مختلفة لإبراز مرونة التطبيق
+  <li>اكتب فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> باستخدام تكوينات <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> مختلفة لإبراز مرونة التطبيق
   </li>
-  <li>اكتب تطبيقًا مستقلًا (طريقة main) يمرر معلمتين إلى واجهة <b>IControl1 </b>ويعرض النتيجة التي ترجعها الواجهة.
+  <li>اكتب تطبيقًا مستقلًا (طريقة <bdi dir="ltr" class="odt-ltr-term">main</bdi>) يمرر معلمتين إلى واجهة <b><bdi dir="ltr" class="odt-ltr-term">IControl1</bdi> </b>ويعرض النتيجة التي ترجعها الواجهة.
   </li>
 </ul>
 <h3 id="246">2.4.6. <span style="color: #4f81bd">الحل</span></h3>
-<h4 id="2461-eclipse">2.4.6.1. <span style="color: #4f81bd">مشروع Eclipse</span></h4>
+<h4 id="2461-eclipse">2.4.6.1. <span style="color: #4f81bd">مشروع <bdi dir="ltr" class="odt-ltr-term">Eclipse</bdi></span></h4>
 <p><img src="images/10000000000000D8000001AD27411C6F.png" width="216" height="429" style="width:5.713cm;height:11.347cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D8000001AD27411C6F.png" /></p>
-<p>تمت إضافة الأرشيفات الموجودة في المجلد [lib] إلى [ClassPath] الخاص بالمشروع.</p>
-<h4 id="2462-istiastdemodao">2.4.6.2. <span style="color: #4f81bd">حزمة [istia.st.demo.dao]</span></h4>
+<p>تمت إضافة الأرشيفات الموجودة في المجلد [<bdi dir="ltr" class="odt-ltr-term">lib</bdi>] إلى [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] الخاص بالمشروع.</p>
+<h4 id="2462-istiastdemodao">2.4.6.2. <span style="color: #4f81bd">حزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.demo.dao</bdi>]</span></h4>
 <p>الواجهة:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1">1</a></span>
 <span class="normal"><a href="#__codelineno-43-2">2</a></span>
@@ -2176,7 +2178,7 @@
 <a id="__codelineno-45-12" name="__codelineno-45-12"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-45-13" name="__codelineno-45-13"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<h4 id="2463-istiastdemodomain">2.4.6.3. <span style="color: #4f81bd">حزمة [istia.st.demo.domain]</span></h4>
+<h4 id="2463-istiastdemodomain">2.4.6.3. <span style="color: #4f81bd">حزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.demo.domain</bdi>]</span></h4>
 <p>الواجهة:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-46-2"> 2</a></span>
@@ -2318,7 +2320,7 @@
 <a id="__codelineno-48-28" name="__codelineno-48-28"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-48-29" name="__codelineno-48-29"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<h4 id="2464-istiastdemocontrol">2.4.6.4. <span style="color: #4f81bd">الحزمة [istia.st.demo.control]</span></h4>
+<h4 id="2464-istiastdemocontrol">2.4.6.4. <span style="color: #4f81bd">الحزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.demo.control</bdi>]</span></h4>
 <p>الواجهة</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-49-1">1</a></span>
 <span class="normal"><a href="#__codelineno-49-2">2</a></span>
@@ -2458,8 +2460,8 @@
 <a id="__codelineno-51-29" name="__codelineno-51-29"></a>
 <a id="__codelineno-51-30" name="__codelineno-51-30"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<h4 id="2465-spring">2.4.6.5. <span style="color: #4f81bd">[Spring] ملفات التكوين</span></h4>
-<p>ملف [springMainTest1.xml] الأول:</p>
+<h4 id="2465-spring">2.4.6.5. <span style="color: #4f81bd">[<bdi dir="ltr" class="odt-ltr-term">Spring</bdi>] ملفات التكوين</span></h4>
+<p>ملف [<bdi dir="ltr" class="odt-ltr-term">springMainTest1.xml</bdi>] الأول:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-52-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-52-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-52-3"> 3</a></span>
@@ -2498,7 +2500,7 @@
 <a id="__codelineno-52-18" name="__codelineno-52-18"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-52-19" name="__codelineno-52-19"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>ملف [springMainTest2.xml] الثاني:</p>
+<p>ملف [<bdi dir="ltr" class="odt-ltr-term">springMainTest2.xml</bdi>] الثاني:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-53-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-53-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-53-3"> 3</a></span>
@@ -2537,7 +2539,7 @@
 <a id="__codelineno-53-18" name="__codelineno-53-18"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-53-19" name="__codelineno-53-19"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<h4 id="2466-istiastdemotests">2.4.6.6. <span style="color: #4f81bd">حزمة الاختبار [istia.st.demo.tests]</span></h4>
+<h4 id="2466-istiastdemotests">2.4.6.6. <span style="color: #4f81bd">حزمة الاختبار [<bdi dir="ltr" class="odt-ltr-term">istia.st.demo.tests</bdi>]</span></h4>
 <p>اختبار [رئيسي]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-54-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-54-2"> 2</a></span>
@@ -2585,7 +2587,7 @@
 <a id="__codelineno-54-22" name="__codelineno-54-22"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-54-23" name="__codelineno-54-23"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>النتائج المعروضة في وحدة التحكم Eclipse:</p>
+<p>النتائج المعروضة في وحدة التحكم <bdi dir="ltr" class="odt-ltr-term">Eclipse:</bdi></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-55-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-55-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-55-3"> 3</a></span>
@@ -2612,7 +2614,7 @@
 <a id="__codelineno-55-12" name="__codelineno-55-12"></a><span class="n">INFO</span><span class="p">:</span> <span class="n">Bean</span> <span class="s1">&#39;control&#39;</span> <span class="n">instantiated</span> <span class="n">via</span> <span class="n">constructor</span> <span class="p">[</span><span class="n">public</span> <span class="n">istia</span><span class="o">.</span><span class="n">st</span><span class="o">.</span><span class="n">demo</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">Control1Impl1</span><span class="p">(</span><span class="n">istia</span><span class="o">.</span><span class="n">st</span><span class="o">.</span><span class="n">demo</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">IDomain1</span><span class="p">)]</span>
 <a id="__codelineno-55-13" name="__codelineno-55-13"></a><span class="n">control</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">)</span><span class="o">=</span><span class="mi">34</span>
 </code></pre></div></td></tr></table></div>
-<p>اختبار آخر باستخدام ملف التكوين الثاني [Spring]:</p>
+<p>اختبار آخر باستخدام ملف التكوين الثاني [<bdi dir="ltr" class="odt-ltr-term">Spring</bdi>]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-56-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-56-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-56-3"> 3</a></span>
@@ -2657,7 +2659,7 @@
 <a id="__codelineno-56-21" name="__codelineno-56-21"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-56-22" name="__codelineno-56-22"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>النتائج المعروضة في وحدة التحكم في Eclipse:</p>
+<p>النتائج المعروضة في وحدة التحكم في <bdi dir="ltr" class="odt-ltr-term">Eclipse:</bdi></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-57-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-57-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-57-3"> 3</a></span>
@@ -2684,7 +2686,7 @@
 <a id="__codelineno-57-12" name="__codelineno-57-12"></a><span class="n">INFO</span><span class="p">:</span> <span class="n">Bean</span> <span class="s1">&#39;control&#39;</span> <span class="n">instantiated</span> <span class="n">via</span> <span class="n">constructor</span> <span class="p">[</span><span class="n">public</span> <span class="n">istia</span><span class="o">.</span><span class="n">st</span><span class="o">.</span><span class="n">demo</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">Control1Impl2</span><span class="p">(</span><span class="n">istia</span><span class="o">.</span><span class="n">st</span><span class="o">.</span><span class="n">demo</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">IDomain1</span><span class="p">)]</span>
 <a id="__codelineno-57-13" name="__codelineno-57-13"></a><span class="n">control</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">)</span><span class="o">=-</span><span class="mi">10</span>
 </code></pre></div></td></tr></table></div>
-<p>وأخيرًا، اختبار JUnit:</p>
+<p>وأخيرًا، اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit:</bdi></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-58-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-58-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-58-3"> 3</a></span>
@@ -2744,27 +2746,27 @@
 <a id="__codelineno-58-29" name="__codelineno-58-29"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <h2 id="25">2.5. <span style="color: #4f81bd">الخلاصة</span></h2>
-<p>يوفر إطار عمل Spring مرونة حقيقية في كل من بنية التطبيق وتكوينه. استخدمنا مفهوم IoC، وهو أحد ركيزتي Spring. الركيزة الأخرى هي AOP (البرمجة الموجهة نحو الجوانب)، والتي لم نتطرق إليها. تتيح لك إضافة &quot;سلوك&quot; إلى طريقة فئة من خلال التكوين دون تعديل كود الطريقة. بعبارات بسيطة، تتيح لك AOP تصفية المكالمات إلى طرق معينة:</p>
+<p>يوفر إطار عمل <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> مرونة حقيقية في كل من بنية التطبيق وتكوينه. استخدمنا مفهوم <bdi dir="ltr" class="odt-ltr-term">IoC</bdi>، وهو أحد ركيزتي <bdi dir="ltr" class="odt-ltr-term">Spring.</bdi> الركيزة الأخرى هي <bdi dir="ltr" class="odt-ltr-term">AOP</bdi> (البرمجة الموجهة نحو الجوانب)، والتي لم نتطرق إليها. تتيح لك إضافة &quot;سلوك&quot; إلى طريقة فئة من خلال التكوين دون تعديل كود الطريقة. بعبارات بسيطة، تتيح لك <bdi dir="ltr" class="odt-ltr-term">AOP</bdi> تصفية المكالمات إلى طرق معينة:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003F2000000C77329320D.png" width="505" height="100" style="display:inline-block; margin:4px;width:13.361cm;height:2.633cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F2000000C77329320D.png" /></td></tr></table>
 
 <ul>
-  <li>يمكن تنفيذ المرشح قبل أو بعد الطريقة المستهدفة M، أو كليهما.
+  <li>يمكن تنفيذ المرشح قبل أو بعد الطريقة المستهدفة <bdi dir="ltr" class="odt-ltr-term">M</bdi>، أو كليهما.
   </li>
-  <li>لا تعرف الطريقة M بوجود هذه المرشحات. يتم تعريفها في ملف تكوين Spring.
+  <li>لا تعرف الطريقة <bdi dir="ltr" class="odt-ltr-term">M</bdi> بوجود هذه المرشحات. يتم تعريفها في ملف تكوين <bdi dir="ltr" class="odt-ltr-term">Spring.</bdi>
   </li>
-  <li>لا يتم تعديل كود الطريقة M. المرشحات هي فئات Java يجب تنفيذها. يوفر Spring مرشحات محددة مسبقًا، خاصة لإدارة معاملات أنظمة إدارة قواعد البيانات (DBMS).
+  <li>لا يتم تعديل كود الطريقة <bdi dir="ltr" class="odt-ltr-term">M.</bdi> المرشحات هي فئات <bdi dir="ltr" class="odt-ltr-term">Java</bdi> يجب تنفيذها. يوفر <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> مرشحات محددة مسبقًا، خاصة لإدارة معاملات أنظمة إدارة قواعد البيانات (<bdi dir="ltr" class="odt-ltr-term">DBMS</bdi>).
   </li>
-  <li>المرشحات هي حبوب (beans)، وبالتالي يتم تعريفها في ملف تكوين Spring كحبوب.
+  <li>المرشحات هي حبوب (<bdi dir="ltr" class="odt-ltr-term">beans</bdi>)، وبالتالي يتم تعريفها في ملف تكوين <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> كحبوب.
   </li>
 </ul>
 
-<p>أحد المرشحات الشائعة هو مرشح المعاملات. لنفترض وجود طريقة M في طبقة الأعمال تقوم بعملية لا تنفصلين على البيانات (وحدة عمل). تستدعي هذه الطريقة طريقتين، M1 و M2، في طبقة DAO لتنفيذ هاتين العمليتين.</p>
+<p>أحد المرشحات الشائعة هو مرشح المعاملات. لنفترض وجود طريقة <bdi dir="ltr" class="odt-ltr-term">M</bdi> في طبقة الأعمال تقوم بعملية لا تنفصلين على البيانات (وحدة عمل). تستدعي هذه الطريقة طريقتين، <bdi dir="ltr" class="odt-ltr-term">M1</bdi> و <bdi dir="ltr" class="odt-ltr-term">M2</bdi>، في طبقة <bdi dir="ltr" class="odt-ltr-term">DAO</bdi> لتنفيذ هاتين العمليتين.</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000231000001018A4A6B06.png" width="281" height="129" style="display:inline-block; margin:4px;width:7.422cm;height:3.401cm;" class="odt-zoomable" data-zoom-src="images/1000000000000231000001018A4A6B06.png" /></td></tr></table>
 
-<p>ونظرًا لوجودها في طبقة الأعمال، فإن الطريقة M تستبعد تخزين البيانات الأساسي. على سبيل المثال، لا تحتاج إلى افتراض أن البيانات مخزنة في نظام إدارة قواعد البيانات (DBMS) أو أنها يجب أن تضم استدعاءات الطرق M1 و M2 ضمن معاملة نظام إدارة قواعد البيانات (DBMS). الأمر متروك لطبقة DAO للتعامل مع هذه التفاصيل. أحد الحلول للمشكلة السابقة هو إنشاء طريقة في طبقة DAO تستدعي بنفسها الطريقتين M1 و M2، وتضم هذه الاستدعاءات ضمن معاملة نظام إدارة قواعد البيانات (DBMS).</p>
+<p>ونظرًا لوجودها في طبقة الأعمال، فإن الطريقة <bdi dir="ltr" class="odt-ltr-term">M</bdi> تستبعد تخزين البيانات الأساسي. على سبيل المثال، لا تحتاج إلى افتراض أن البيانات مخزنة في نظام إدارة قواعد البيانات (<bdi dir="ltr" class="odt-ltr-term">DBMS</bdi>) أو أنها يجب أن تضم استدعاءات الطرق <bdi dir="ltr" class="odt-ltr-term">M1</bdi> و <bdi dir="ltr" class="odt-ltr-term">M2</bdi> ضمن معاملة نظام إدارة قواعد البيانات (<bdi dir="ltr" class="odt-ltr-term">DBMS</bdi>). الأمر متروك لطبقة <bdi dir="ltr" class="odt-ltr-term">DAO</bdi> للتعامل مع هذه التفاصيل. أحد الحلول للمشكلة السابقة هو إنشاء طريقة في طبقة <bdi dir="ltr" class="odt-ltr-term">DAO</bdi> تستدعي بنفسها الطريقتين <bdi dir="ltr" class="odt-ltr-term">M1</bdi> و <bdi dir="ltr" class="odt-ltr-term">M2</bdi>، وتضم هذه الاستدعاءات ضمن معاملة نظام إدارة قواعد البيانات (<bdi dir="ltr" class="odt-ltr-term">DBMS</bdi>).</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000034300000139582C97DF.png" width="418" height="157" style="display:inline-block; margin:4px;width:11.047cm;height:4.142cm;" class="odt-zoomable" data-zoom-src="images/100000000000034300000139582C97DF.png" /></td></tr></table>
 
-<p>يعد حل التصفية AOP أكثر مرونة. فهو يتيح لك تعريف مرشح يقوم، قبل استدعاء M، ببدء معاملة، وبعد الاستدعاء، يقوم بإجراء التثبيت أو التراجع حسب الاقتضاء.</p>
+<p>يعد حل التصفية <bdi dir="ltr" class="odt-ltr-term">AOP</bdi> أكثر مرونة. فهو يتيح لك تعريف مرشح يقوم، قبل استدعاء <bdi dir="ltr" class="odt-ltr-term">M</bdi>، ببدء معاملة، وبعد الاستدعاء، يقوم بإجراء التثبيت أو التراجع حسب الاقتضاء.</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000540000000DEF56BFCBF.png" width="672" height="111" style="display:inline-block; margin:4px;width:17.78cm;height:2.937cm;" class="odt-zoomable" data-zoom-src="images/1000000000000540000000DEF56BFCBF.png" /></td></tr></table>
 
 <p>هناك عدة مزايا لهذا النهج:</p>
@@ -2777,15 +2779,15 @@
   </li>
 </ul>
 
-<p>بالإضافة إلى مفاهيم IoC و AOP، يوفر Spring العديد من فئات الدعم للتطبيقات ثلاثية الطبقات:</p>
+<p>بالإضافة إلى مفاهيم <bdi dir="ltr" class="odt-ltr-term">IoC</bdi> و <bdi dir="ltr" class="odt-ltr-term">AOP</bdi>، يوفر <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> العديد من فئات الدعم للتطبيقات ثلاثية الطبقات:</p>
 <ul>
-  <li>لـ JDBC و SQLMap (iBatis) و Hibernate و JDO (Java Data Object) في طبقة DAO
+  <li>لـ <bdi dir="ltr" class="odt-ltr-term">JDBC</bdi> و <bdi dir="ltr" class="odt-ltr-term">SQLMap</bdi> (<bdi dir="ltr" class="odt-ltr-term">iBatis</bdi>) و <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> و <bdi dir="ltr" class="odt-ltr-term">JDO</bdi> (<bdi dir="ltr" class="odt-ltr-term">Java Data Object</bdi>) في طبقة <bdi dir="ltr" class="odt-ltr-term">DAO</bdi>
   </li>
-  <li>لنموذج MVC في طبقة واجهة المستخدم
+  <li>لنموذج <bdi dir="ltr" class="odt-ltr-term">MVC</bdi> في طبقة واجهة المستخدم
   </li>
 </ul>
 
-<p>لمزيد من المعلومات: http://www.springframework.org.</p>
+<p>لمزيد من المعلومات: <bdi dir="ltr" class="odt-ltr-term">http://www.springframework.org.</bdi></p>
 
 
 
