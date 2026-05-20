@@ -1402,7 +1402,7 @@
 <ul>
   <li>وهو يحدد حبتين بمفاتيح &quot;<bdi dir="ltr" class="odt-ltr-term">person1</bdi>&quot; و&quot;<bdi dir="ltr" class="odt-ltr-term">person2</bdi>&quot; من النوع [<bdi dir="ltr" class="odt-ltr-term">Person</bdi>]
   </li>
-  <li>يقوم بتهيئة الحقول [<bdi dir="ltr" class="odt-ltr-term">name</bdi>, <bdi dir="ltr" class="odt-ltr-term">age</bdi>] لكل شخص
+  <li>يقوم بتهيئة الحقول [<bdi dir="ltr" class="odt-ltr-term">name</bdi>, age] لكل شخص
   </li>
   <li>ويحدد الطرق التي سيتم استدعاؤها أثناء الإنشاء الأولي للكائن [<bdi dir="ltr" class="odt-ltr-term">init-method</bdi>] وأثناء إتلاف الكائن [<bdi dir="ltr" class="odt-ltr-term">destroy-method</bdi>]
   </li>
@@ -1473,7 +1473,7 @@
   </li>
   <li>يمكن لـ <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> استخدام ملفات التكوين بتنسيقات مختلفة. يُستخدم الكائن [<bdi dir="ltr" class="odt-ltr-term">XmlBeanFactory</bdi>] لتحليل ملف تكوين بتنسيق <bdi dir="ltr" class="odt-ltr-term">XML.</bdi>
   </li>
-  <li>تؤدي معالجة ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> إلى إرجاع كائن من النوع [<bdi dir="ltr" class="odt-ltr-term">ListableBeanFactory</bdi>]، وهو هنا الكائن <b><bdi dir="ltr" class="odt-ltr-term">bf</bdi></b>. باستخدام هذا الكائن، يتم الحصول على <bdi dir="ltr" class="odt-ltr-term">bean</bdi> المحدد بالمفتاح <b><bdi dir="ltr" class="odt-ltr-term">C</bdi> </b>عبر <b><bdi dir="ltr" class="odt-ltr-term">bf.getBean</bdi>(<bdi dir="ltr" class="odt-ltr-term">C</bdi>)</b>.
+  <li>تؤدي معالجة ملف <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> إلى إرجاع كائن من النوع [<bdi dir="ltr" class="odt-ltr-term">ListableBeanFactory</bdi>]، وهو هنا الكائن <b>bf</b>. باستخدام هذا الكائن، يتم الحصول على <bdi dir="ltr" class="odt-ltr-term">bean</bdi> المحدد بالمفتاح <b><bdi dir="ltr" class="odt-ltr-term">C</bdi> </b>عبر <b><bdi dir="ltr" class="odt-ltr-term">bf.getBean</bdi>(<bdi dir="ltr" class="odt-ltr-term">C</bdi>)</b>.
   </li>
   <li>تسترد الطريقة [<bdi dir="ltr" class="odt-ltr-term">test1</bdi>] قيم الحبوب ذات المفاتيح &quot;<bdi dir="ltr" class="odt-ltr-term">person1</bdi>&quot; و &quot;<bdi dir="ltr" class="odt-ltr-term">person2</bdi>&quot; وتعرضها.
   </li>
@@ -1483,11 +1483,11 @@
 <p><img src="images/10000000000000D5000000D01EFFD79D.png" width="213" height="208" style="width:5.636cm;height:5.503cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D5000000D01EFFD79D.png" /></p>
 <p>تعليقات:</p>
 <ul>
-  <li>يحتوي المجلد [<bdi dir="ltr" class="odt-ltr-term">src</bdi>] على شفرة المصدر. ستنتقل الشفرة المُجمَّعة إلى مجلد [<bdi dir="ltr" class="odt-ltr-term">bin</bdi>] غير الظاهر هنا.
+  <li>يحتوي المجلد [src] على شفرة المصدر. ستنتقل الشفرة المُجمَّعة إلى مجلد [bin] غير الظاهر هنا.
   </li>
-  <li>يوجد ملف [<bdi dir="ltr" class="odt-ltr-term">config.xml</bdi>] في جذر المجلد [<bdi dir="ltr" class="odt-ltr-term">src</bdi>]. يقوم بناء المشروع بنسخه تلقائيًا إلى المجلد [<bdi dir="ltr" class="odt-ltr-term">bin</bdi>]، الذي يعد جزءًا من [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] للتطبيق. وهذا هو المكان الذي يبحث فيه كائن [<bdi dir="ltr" class="odt-ltr-term">ClassPathResource</bdi>] عنه.
+  <li>يوجد ملف [<bdi dir="ltr" class="odt-ltr-term">config.xml</bdi>] في جذر المجلد [src]. يقوم بناء المشروع بنسخه تلقائيًا إلى المجلد [bin]، الذي يعد جزءًا من [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] للتطبيق. وهذا هو المكان الذي يبحث فيه كائن [<bdi dir="ltr" class="odt-ltr-term">ClassPathResource</bdi>] عنه.
   </li>
-  <li>يحتوي المجلد [<bdi dir="ltr" class="odt-ltr-term">lib</bdi>] على ثلاث مكتبات <bdi dir="ltr" class="odt-ltr-term">Java</bdi> مطلوبة للتطبيق:
+  <li>يحتوي المجلد [lib] على ثلاث مكتبات <bdi dir="ltr" class="odt-ltr-term">Java</bdi> مطلوبة للتطبيق:
     <ol>
         <ul>
           <li><b><bdi dir="ltr" class="odt-ltr-term">commons-logging.jar</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">spring-core.jar</bdi> </b>لفئات <bdi dir="ltr" class="odt-ltr-term">Spring</bdi>
@@ -1497,7 +1497,7 @@
         </ul>
     </ol>
   </li>
-  <li>يعد المجلد [<bdi dir="ltr" class="odt-ltr-term">lib</bdi>] أيضًا جزءًا من [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] للتطبيق
+  <li>يعد المجلد [lib] أيضًا جزءًا من [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] للتطبيق
   </li>
 </ul>
 
@@ -1684,7 +1684,7 @@
 </code></pre></div></td></tr></table></div>
 <p>تحتوي الفئة على:</p>
 <ul>
-  <li>ثلاثة حقول خاصة: <b><bdi dir="ltr" class="odt-ltr-term">type</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">make</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">owner</bdi></b>. يمكن تهيئة هذه الحقول وقراءتها باستخدام طرق <b><bdi dir="ltr" class="odt-ltr-term">get</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">set</bdi> </b>العامة. كما يمكن تهيئتها باستخدام منشئ<b> <bdi dir="ltr" class="odt-ltr-term">Car</bdi>(<bdi dir="ltr" class="odt-ltr-term">String</bdi>, <bdi dir="ltr" class="odt-ltr-term">String</bdi>, <bdi dir="ltr" class="odt-ltr-term">Person</bdi>)</b>. تحتوي الفئة أيضًا على منشئ بدون حجج ليتوافق مع معيار <bdi dir="ltr" class="odt-ltr-term">JavaBean.</bdi>
+  <li>ثلاثة حقول خاصة: <b><bdi dir="ltr" class="odt-ltr-term">type</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">make</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">owner</bdi></b>. يمكن تهيئة هذه الحقول وقراءتها باستخدام طرق <b>get </b>و <b>set </b>العامة. كما يمكن تهيئتها باستخدام منشئ<b> <bdi dir="ltr" class="odt-ltr-term">Car</bdi>(<bdi dir="ltr" class="odt-ltr-term">String</bdi>, <bdi dir="ltr" class="odt-ltr-term">String</bdi>, <bdi dir="ltr" class="odt-ltr-term">Person</bdi>)</b>. تحتوي الفئة أيضًا على منشئ بدون حجج ليتوافق مع معيار <bdi dir="ltr" class="odt-ltr-term">JavaBean.</bdi>
   </li>
   <li>طريقة <b><bdi dir="ltr" class="odt-ltr-term">toString</bdi> </b>لاسترداد قيمة كائن [<bdi dir="ltr" class="odt-ltr-term">Car</bdi>] كسلسلة
   </li>
@@ -1975,7 +1975,7 @@
 <ol>
   <li>تسمح لك علامة &lt;<b><bdi dir="ltr" class="odt-ltr-term">list</bdi></b>&gt; بتهيئة حقل من نوع المصفوفة أو حقل ينفذ واجهة <b><bdi dir="ltr" class="odt-ltr-term">List</bdi> </b>بقيم مختلفة.
   </li>
-  <li>تسمح لك العلامة &lt;<b><bdi dir="ltr" class="odt-ltr-term">map</bdi></b>&gt; بالقيام بنفس الشيء مع حقل ينفذ واجهة <b><bdi dir="ltr" class="odt-ltr-term">Map</bdi></b>
+  <li>تسمح لك العلامة &lt;<b>map</b>&gt; بالقيام بنفس الشيء مع حقل ينفذ واجهة <b><bdi dir="ltr" class="odt-ltr-term">Map</bdi></b>
   </li>
 </ol>
 
@@ -2069,7 +2069,7 @@
 <a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-  <li>اكتب فئتين، <b><bdi dir="ltr" class="odt-ltr-term">Domain1Impl1</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">Domain1Impl2</bdi>، </b>اللتين تنفذان واجهة <b><bdi dir="ltr" class="odt-ltr-term">IDomain1</bdi></b>. ستحتوي هاتان الفئتان على منشئ يأخذ معلمة من النوع <b><bdi dir="ltr" class="odt-ltr-term">IDao1</bdi></b>. ستقوم طريقة<b> <bdi dir="ltr" class="odt-ltr-term">Domain1Impl1.doSomethingInDomainLayer</bdi> </b>بزيادة <bdi dir="ltr" class="odt-ltr-term">a</bdi> و <bdi dir="ltr" class="odt-ltr-term">b</bdi> بمقدار واحد، ثم تمرر هاتين المعلمتين إلى طريقة <b><bdi dir="ltr" class="odt-ltr-term">doSomethingInDaoLayer</bdi> </b>للكائن <b><bdi dir="ltr" class="odt-ltr-term">IDao1</bdi></b> المستلم. من ناحية أخرى، ستقوم الطريقة<b> <bdi dir="ltr" class="odt-ltr-term">Domain1Impl2.doSomethingInDomainLayer</bdi> </b>بخفض <bdi dir="ltr" class="odt-ltr-term">a</bdi> و <bdi dir="ltr" class="odt-ltr-term">b</bdi> بمقدار واحد قبل القيام بنفس الشيء.
+  <li>اكتب فئتين، <b><bdi dir="ltr" class="odt-ltr-term">Domain1Impl1</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">Domain1Impl2</bdi>، </b>اللتين تنفذان واجهة <b><bdi dir="ltr" class="odt-ltr-term">IDomain1</bdi></b>. ستحتوي هاتان الفئتان على منشئ يأخذ معلمة من النوع <b><bdi dir="ltr" class="odt-ltr-term">IDao1</bdi></b>. ستقوم طريقة<b> <bdi dir="ltr" class="odt-ltr-term">Domain1Impl1.doSomethingInDomainLayer</bdi> </b>بزيادة a و b بمقدار واحد، ثم تمرر هاتين المعلمتين إلى طريقة <b><bdi dir="ltr" class="odt-ltr-term">doSomethingInDaoLayer</bdi> </b>للكائن <b><bdi dir="ltr" class="odt-ltr-term">IDao1</bdi></b> المستلم. من ناحية أخرى، ستقوم الطريقة<b> <bdi dir="ltr" class="odt-ltr-term">Domain1Impl2.doSomethingInDomainLayer</bdi> </b>بخفض a و b بمقدار واحد قبل القيام بنفس الشيء.
   </li>
   <li>اكتب فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> لاختبار الفئتين السابقتين
   </li>
@@ -2084,7 +2084,7 @@
 <a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-  <li>اكتب فئتين، <b><bdi dir="ltr" class="odt-ltr-term">Control1Impl1</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">Control1Impl2</bdi>، </b>اللتين تنفذان واجهة <b><bdi dir="ltr" class="odt-ltr-term">IControl1</bdi></b>. ستحتوي هاتان الفئتان على منشئ يأخذ معلمة من النوع <b><bdi dir="ltr" class="odt-ltr-term">IDomain1</bdi></b>. ستقوم طريقة<b> <bdi dir="ltr" class="odt-ltr-term">Control1Impl1.doSomethingInControlLayer</bdi> </b>بزيادة <bdi dir="ltr" class="odt-ltr-term">a</bdi> و <bdi dir="ltr" class="odt-ltr-term">b</bdi> بمقدار واحد، ثم تمرر هاتين المعلمتين إلى طريقة <b><bdi dir="ltr" class="odt-ltr-term">doSomethingInDomainLayer</bdi> </b>الخاصة بكائن <b><bdi dir="ltr" class="odt-ltr-term">IDomain1</bdi></b> المستلم. من ناحية أخرى، ستقوم طريقة<b> </b><b><bdi dir="ltr" class="odt-ltr-term">Control1Impl2.doSomethingInControlLayer</bdi> </b>بخفض <bdi dir="ltr" class="odt-ltr-term">a</bdi> و <bdi dir="ltr" class="odt-ltr-term">b</bdi> بمقدار واحد قبل القيام بنفس الشيء.
+  <li>اكتب فئتين، <b><bdi dir="ltr" class="odt-ltr-term">Control1Impl1</bdi> </b>و <b><bdi dir="ltr" class="odt-ltr-term">Control1Impl2</bdi>، </b>اللتين تنفذان واجهة <b><bdi dir="ltr" class="odt-ltr-term">IControl1</bdi></b>. ستحتوي هاتان الفئتان على منشئ يأخذ معلمة من النوع <b><bdi dir="ltr" class="odt-ltr-term">IDomain1</bdi></b>. ستقوم طريقة<b> <bdi dir="ltr" class="odt-ltr-term">Control1Impl1.doSomethingInControlLayer</bdi> </b>بزيادة a و b بمقدار واحد، ثم تمرر هاتين المعلمتين إلى طريقة <b><bdi dir="ltr" class="odt-ltr-term">doSomethingInDomainLayer</bdi> </b>الخاصة بكائن <b><bdi dir="ltr" class="odt-ltr-term">IDomain1</bdi></b> المستلم. من ناحية أخرى، ستقوم طريقة<b> </b><b><bdi dir="ltr" class="odt-ltr-term">Control1Impl2.doSomethingInControlLayer</bdi> </b>بخفض a و b بمقدار واحد قبل القيام بنفس الشيء.
   </li>
   <li>اكتب فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> لاختبار الفئتين السابقتين
   </li>
@@ -2101,7 +2101,7 @@
 <h3 id="246">2.4.6. <span style="color: #4f81bd">الحل</span></h3>
 <h4 id="2461-eclipse">2.4.6.1. <span style="color: #4f81bd">مشروع <bdi dir="ltr" class="odt-ltr-term">Eclipse</bdi></span></h4>
 <p><img src="images/10000000000000D8000001AD27411C6F.png" width="216" height="429" style="width:5.713cm;height:11.347cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D8000001AD27411C6F.png" /></p>
-<p>تمت إضافة الأرشيفات الموجودة في المجلد [<bdi dir="ltr" class="odt-ltr-term">lib</bdi>] إلى [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] الخاص بالمشروع.</p>
+<p>تمت إضافة الأرشيفات الموجودة في المجلد [lib] إلى [<bdi dir="ltr" class="odt-ltr-term">ClassPath</bdi>] الخاص بالمشروع.</p>
 <h4 id="2462-istiastdemodao">2.4.6.2. <span style="color: #4f81bd">حزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.demo.dao</bdi>]</span></h4>
 <p>الواجهة:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1">1</a></span>

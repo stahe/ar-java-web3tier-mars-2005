@@ -1548,11 +1548,11 @@
   </li>
   <li>يتم التعامل مع تكامل الطبقات المختلفة بواسطة <b><bdi dir="ltr" class="odt-ltr-term">Spring</bdi></b>
   </li>
-  <li>توجد كل طبقة في حزم منفصلة: <b><bdi dir="ltr" class="odt-ltr-term">web</bdi> </b>(طبقة واجهة المستخدم)، <b><bdi dir="ltr" class="odt-ltr-term">domain</bdi> </b>(طبقة الأعمال)، و <b><bdi dir="ltr" class="odt-ltr-term">DAO</bdi> </b>(طبقة الوصول إلى البيانات).
+  <li>توجد كل طبقة في حزم منفصلة: <b>web </b>(طبقة واجهة المستخدم)، <b><bdi dir="ltr" class="odt-ltr-term">domain</bdi> </b>(طبقة الأعمال)، و <b><bdi dir="ltr" class="odt-ltr-term">DAO</bdi> </b>(طبقة الوصول إلى البيانات).
   </li>
 </ul>
 
-<p>سنفترض هنا أن طبقتي [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>] و[<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] موجودتان بالفعل. وسنركز فقط على طبقة [<bdi dir="ltr" class="odt-ltr-term">web</bdi>]، التي نقترح بناؤها بعدة طرق:</p>
+<p>سنفترض هنا أن طبقتي [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>] و[<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] موجودتان بالفعل. وسنركز فقط على طبقة [web]، التي نقترح بناؤها بعدة طرق:</p>
 <ul>
   <li>باستخدام تقنية وحدة التحكم في السيرفلت الكلاسيكية — صفحات <bdi dir="ltr" class="odt-ltr-term">JSP</bdi>
   </li>
@@ -1661,7 +1661,7 @@
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><i><b>الأرشيف</b></i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><i><b>المحتوى</b></i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><i><b><bdi dir="ltr" class="odt-ltr-term">role</bdi></b></i></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b><bdi dir="ltr" class="odt-ltr-term">istia.st.articles.dao</bdi></b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- يحتوي على حزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.dao</bdi>]، التي تحتوي بدورها على العناصر التالية:</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>]: واجهة الوصول إلى طبقة <bdi dir="ltr" class="odt-ltr-term">Dao.</bdi> هذه هي الواجهة الوحيدة المرئية لطبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>]. ولا ترى أي واجهات أخرى.</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">Article</bdi>]: فئة تحدد المقالة</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoSqlMap</bdi>]: فئة التنفيذ لواجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>] باستخدام أداة <bdi dir="ltr" class="odt-ltr-term">SqlMap</bdi></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">طبقة الوصول إلى البيانات – تقع بالكامل داخل طبقة [<bdi dir="ltr" class="odt-ltr-term">dao</bdi>] في بنية التطبيق الويب ثلاثية الطبقات</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b><bdi dir="ltr" class="odt-ltr-term">istia.st.articles.domain</bdi></b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- تحتوي على الحزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.domain</bdi>]، التي تحتوي بدورها على العناصر التالية:</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">IArticlesDomain</bdi>]: الواجهة للوصول إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>]. هذه هي الواجهة الوحيدة المرئية لطبقة الويب. ولا ترى أي واجهات أخرى.</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">ArticlePurchases</bdi>]: فئة تنفذ [<bdi dir="ltr" class="odt-ltr-term">IArticlesDomain</bdi>]</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">Purchase</bdi>]: فئة تمثل عملية شراء العميل</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">ShoppingCart</bdi>]: فئة تمثل إجمالي مشتريات العميل</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">تمثل نموذج الشراء عبر الويب - تقع بالكامل داخل طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>] في بنية التطبيق الويب ثلاثية الطبقات</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b><bdi dir="ltr" class="odt-ltr-term">istia.st.articles.exception</bdi></b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- يحتوي على الحزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.exception</bdi>]، التي تحتوي بدورها على العناصر التالية:</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">UncheckedAccessArticlesException</bdi>]: فئة تحدد استثناء [<bdi dir="ltr" class="odt-ltr-term">RuntimeException</bdi>]. يتم إلقاء هذا النوع من الاستثناءات بواسطة طبقة [<bdi dir="ltr" class="odt-ltr-term">dao</bdi>] بمجرد حدوث مشكلة في الوصول إلى البيانات.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><i><b>الأرشيف</b></i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><i><b>المحتوى</b></i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><i><b><bdi dir="ltr" class="odt-ltr-term">role</bdi></b></i></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b><bdi dir="ltr" class="odt-ltr-term">istia.st.articles.dao</bdi></b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- يحتوي على حزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.dao</bdi>]، التي تحتوي بدورها على العناصر التالية:</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>]: واجهة الوصول إلى طبقة <bdi dir="ltr" class="odt-ltr-term">Dao.</bdi> هذه هي الواجهة الوحيدة المرئية لطبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>]. ولا ترى أي واجهات أخرى.</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">Article</bdi>]: فئة تحدد المقالة</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">ArticlesDaoSqlMap</bdi>]: فئة التنفيذ لواجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>] باستخدام أداة <bdi dir="ltr" class="odt-ltr-term">SqlMap</bdi></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">طبقة الوصول إلى البيانات – تقع بالكامل داخل طبقة [dao] في بنية التطبيق الويب ثلاثية الطبقات</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b><bdi dir="ltr" class="odt-ltr-term">istia.st.articles.domain</bdi></b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- تحتوي على الحزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.domain</bdi>]، التي تحتوي بدورها على العناصر التالية:</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">IArticlesDomain</bdi>]: الواجهة للوصول إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>]. هذه هي الواجهة الوحيدة المرئية لطبقة الويب. ولا ترى أي واجهات أخرى.</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">ArticlePurchases</bdi>]: فئة تنفذ [<bdi dir="ltr" class="odt-ltr-term">IArticlesDomain</bdi>]</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">Purchase</bdi>]: فئة تمثل عملية شراء العميل</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">ShoppingCart</bdi>]: فئة تمثل إجمالي مشتريات العميل</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">تمثل نموذج الشراء عبر الويب - تقع بالكامل داخل طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>] في بنية التطبيق الويب ثلاثية الطبقات</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b><bdi dir="ltr" class="odt-ltr-term">istia.st.articles.exception</bdi></b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- يحتوي على الحزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.exception</bdi>]، التي تحتوي بدورها على العناصر التالية:</div><div style="margin:0 0 0.5em 0">- [<bdi dir="ltr" class="odt-ltr-term">UncheckedAccessArticlesException</bdi>]: فئة تحدد استثناء [<bdi dir="ltr" class="odt-ltr-term">RuntimeException</bdi>]. يتم إلقاء هذا النوع من الاستثناءات بواسطة طبقة [dao] بمجرد حدوث مشكلة في الوصول إلى البيانات.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <h3 id="333-istiastarticlesdao">3.3.3. <span style="color: #4f81bd">حزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.dao</bdi>]</span></h3>
 <p>الفئة التي تُعرّف المقالة هي كما يلي:</p>
@@ -2095,7 +2095,7 @@
 <a id="__codelineno-16-17" name="__codelineno-16-17"></a><span class="w">  </span><span class="nt">&lt;sqlMap</span><span class="w"> </span><span class="na">resource=</span><span class="s">&quot;articles.xml&quot;</span><span class="nt">/&gt;</span>
 <a id="__codelineno-16-18" name="__codelineno-16-18"></a><span class="nt">&lt;/sqlMapConfig&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>يحدد ملف التكوين [<bdi dir="ltr" class="odt-ltr-term">articles.xml</bdi>] المشار إليه أعلاه كيفية إنشاء مثيل للفئة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.dao.Article</bdi>] من صف في جدول [<bdi dir="ltr" class="odt-ltr-term">ARTICLES</bdi>] في نظام إدارة قواعد البيانات. كما يحدد استعلامات <bdi dir="ltr" class="odt-ltr-term">SQL</bdi> التي ستسمح لطبقة [<bdi dir="ltr" class="odt-ltr-term">dao</bdi>] باسترداد البيانات من مصدر بيانات <bdi dir="ltr" class="odt-ltr-term">Firebird.</bdi></p>
+<p>يحدد ملف التكوين [<bdi dir="ltr" class="odt-ltr-term">articles.xml</bdi>] المشار إليه أعلاه كيفية إنشاء مثيل للفئة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.dao.Article</bdi>] من صف في جدول [<bdi dir="ltr" class="odt-ltr-term">ARTICLES</bdi>] في نظام إدارة قواعد البيانات. كما يحدد استعلامات <bdi dir="ltr" class="odt-ltr-term">SQL</bdi> التي ستسمح لطبقة [dao] باسترداد البيانات من مصدر بيانات <bdi dir="ltr" class="odt-ltr-term">Firebird.</bdi></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-17-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-17-3"> 3</a></span>
@@ -2210,9 +2210,9 @@
 <a id="__codelineno-17-56" name="__codelineno-17-56"></a><span class="nt">&lt;/statement&gt;</span>
 <a id="__codelineno-17-57" name="__codelineno-17-57"></a><span class="nt">&lt;/sqlMap&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>يمكن العثور على كود حزمة [<bdi dir="ltr" class="odt-ltr-term">dao</bdi>] في الملحق.</p>
+<p>يمكن العثور على كود حزمة [dao] في الملحق.</p>
 <h3 id="334-istiastarticlesdomain">3.3.4. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">حزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.domain</bdi>]</span></strong></span></h3>
-<p>تفصل واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDomain</bdi>] طبقة [<bdi dir="ltr" class="odt-ltr-term">business</bdi>] عن طبقة [<bdi dir="ltr" class="odt-ltr-term">web</bdi>]. وتصل الطبقة الأخيرة إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">business/domain</bdi>] عبر هذه الواجهة دون الاهتمام بالفئة التي تنفذها فعليًا. تحدد الواجهة الإجراءات التالية للوصول إلى طبقة الأعمال:</p>
+<p>تفصل واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDomain</bdi>] طبقة [<bdi dir="ltr" class="odt-ltr-term">business</bdi>] عن طبقة [web]. وتصل الطبقة الأخيرة إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">business/domain</bdi>] عبر هذه الواجهة دون الاهتمام بالفئة التي تنفذها فعليًا. تحدد الواجهة الإجراءات التالية للوصول إلى طبقة الأعمال:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-18-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-18-3"> 3</a></span>
@@ -2435,7 +2435,7 @@
 
 <p>يمكن العثور على كود حزمة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>] في الملحق.</p>
 <h3 id="335-istiastarticlesexception">3.3.5. <span style="color: #4f81bd">حزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.exception</bdi>]</span></h3>
-<p>تحتوي هذه الحزمة على الفئة التي تحدد الاستثناء الذي ترمي به طبقة [<bdi dir="ltr" class="odt-ltr-term">dao</bdi>] عند مواجهة مشكلة في الوصول إلى مصدر البيانات:</p>
+<p>تحتوي هذه الحزمة على الفئة التي تحدد الاستثناء الذي ترمي به طبقة [dao] عند مواجهة مشكلة في الوصول إلى مصدر البيانات:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-39-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-39-3"> 3</a></span>
@@ -2477,15 +2477,15 @@
 <ul>
   <li>في [<bdi dir="ltr" class="odt-ltr-term">WEB-INF/lib</bdi>] ستجد:
     <ul>
-      <li>الأرشيفات المطلوبة من قبل أداة [<bdi dir="ltr" class="odt-ltr-term">ibatis SqlMap</bdi>] المسؤولة عن الوصول إلى نظام إدارة قواعد البيانات <bdi dir="ltr" class="odt-ltr-term">Firebird:</bdi> <b><bdi dir="ltr" class="odt-ltr-term">ibatis-</bdi>*.<bdi dir="ltr" class="odt-ltr-term">jar</bdi></b>
+      <li>الأرشيفات المطلوبة من قبل أداة [<bdi dir="ltr" class="odt-ltr-term">ibatis SqlMap</bdi>] المسؤولة عن الوصول إلى نظام إدارة قواعد البيانات <bdi dir="ltr" class="odt-ltr-term">Firebird:</bdi> <b><bdi dir="ltr" class="odt-ltr-term">ibatis-</bdi>*.jar</b>
       </li>
       <li>الملف المطلوب لأداة [<bdi dir="ltr" class="odt-ltr-term">Spring</bdi>]: <b><bdi dir="ltr" class="odt-ltr-term">spring.jar</bdi></b>
       </li>
       <li>برنامج تشغيل <bdi dir="ltr" class="odt-ltr-term">JDBC</bdi> لنظام إدارة قواعد البيانات [<bdi dir="ltr" class="odt-ltr-term">Firebird</bdi>]: <b><bdi dir="ltr" class="odt-ltr-term">firebirdsql-full.jar</bdi></b>
       </li>
-      <li>الأرشيفات المطلوبة للتسجيل: <b><bdi dir="ltr" class="odt-ltr-term">log4-</bdi>*.<bdi dir="ltr" class="odt-ltr-term">jar</bdi>، <bdi dir="ltr" class="odt-ltr-term">commons-logging.jar</bdi></b>
+      <li>الأرشيفات المطلوبة للتسجيل: <b><bdi dir="ltr" class="odt-ltr-term">log4-</bdi>*.jar، <bdi dir="ltr" class="odt-ltr-term">commons-logging.jar</bdi></b>
       </li>
-      <li>الأرشيفات الثلاثة للنموذج الذي تم اختباره: <b><bdi dir="ltr" class="odt-ltr-term">istia.st.articles.</bdi>*.<bdi dir="ltr" class="odt-ltr-term">jar</bdi></b>
+      <li>الأرشيفات الثلاثة للنموذج الذي تم اختباره: <b><bdi dir="ltr" class="odt-ltr-term">istia.st.articles.</bdi>*.jar</b>
       </li>
       <li>الأرشيف المطلوب لأداة الاختبار [<bdi dir="ltr" class="odt-ltr-term">junit</bdi>]
       </li>
@@ -2493,7 +2493,7 @@
   </li>
   <li>في [<bdi dir="ltr" class="odt-ltr-term">WEB-INF/src</bdi>] توجد ملفات التكوين التي سيتم نسخها تلقائيًا إلى [<bdi dir="ltr" class="odt-ltr-term">WEB-INF/classes</bdi>] بواسطة <bdi dir="ltr" class="odt-ltr-term">Eclipse:</bdi>
     <ul>
-      <li>ملفات التكوين لأداة [<bdi dir="ltr" class="odt-ltr-term">sqlmap</bdi>]: <b><bdi dir="ltr" class="odt-ltr-term">sqlmap-config-firebird.</bdi></b><bdi dir="ltr" class="odt-ltr-term">xml</bdi>، <b><bdi dir="ltr" class="odt-ltr-term">articles.xml</bdi></b>
+      <li>ملفات التكوين لأداة [<bdi dir="ltr" class="odt-ltr-term">sqlmap</bdi>]: <b><bdi dir="ltr" class="odt-ltr-term">sqlmap-config-firebird.</bdi></b>xml، <b><bdi dir="ltr" class="odt-ltr-term">articles.xml</bdi></b>
       </li>
       <li>ملفات تكوين أداة [<bdi dir="ltr" class="odt-ltr-term">spring</bdi>]: <b><bdi dir="ltr" class="odt-ltr-term">spring-config-test-dao.xml</bdi></b>، <b><bdi dir="ltr" class="odt-ltr-term">spring-config-test-domain.xml</bdi></b>
       </li>
@@ -2504,8 +2504,8 @@
   <li>في حزمة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.tests</bdi>]، ستجد فئات اختبار النموذج
   </li>
 </ul>
-<h4 id="3361-dao">3.3.6.1. <span style="color: #4f81bd">اختبارات لطبقة [<bdi dir="ltr" class="odt-ltr-term">dao</bdi>]</span></h4>
-<p>فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> لطبقة [<bdi dir="ltr" class="odt-ltr-term">dao</bdi>] هي كما يلي. تساعد قراءتها على فهم كيفية استخدام أساليب واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>]:</p>
+<h4 id="3361-dao">3.3.6.1. <span style="color: #4f81bd">اختبارات لطبقة [dao]</span></h4>
+<p>فئة اختبار <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> لطبقة [dao] هي كما يلي. تساعد قراءتها على فهم كيفية استخدام أساليب واجهة [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-40-1">  1</a></span>
 <span class="normal"><a href="#__codelineno-40-2">  2</a></span>
 <span class="normal"><a href="#__codelineno-40-3">  3</a></span>
@@ -3332,7 +3332,7 @@
 <a id="__codelineno-46-15" name="__codelineno-46-15"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-46-16" name="__codelineno-46-16"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>كما هو موضح أعلاه، فإن <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">articlesDomain</bdi>] هو مثيل لفئة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.domain.AchatsArticles</bdi>]. تحتوي هذه الفئة على منشئ يتوقع، كمعلمة، كائنًا يوفر الوصول إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">dao</bdi>] من النوع [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>]. هنا، يحدد ملف التكوين أن هذا الكائن هو <bdi dir="ltr" class="odt-ltr-term">bean</bdi> المسمى [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>]. وهذا يجبر <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> على إنشاء مثيل لهذا <bdi dir="ltr" class="odt-ltr-term">bean.</bdi> تم شرح إنشاء مثيل <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] سابقًا. لذا، في النهاية، تم إنشاء مثيلين لـ <bdi dir="ltr" class="odt-ltr-term">bean:</bdi></p>
+<p>كما هو موضح أعلاه، فإن <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">articlesDomain</bdi>] هو مثيل لفئة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.domain.AchatsArticles</bdi>]. تحتوي هذه الفئة على منشئ يتوقع، كمعلمة، كائنًا يوفر الوصول إلى طبقة [dao] من النوع [<bdi dir="ltr" class="odt-ltr-term">IArticlesDao</bdi>]. هنا، يحدد ملف التكوين أن هذا الكائن هو <bdi dir="ltr" class="odt-ltr-term">bean</bdi> المسمى [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>]. وهذا يجبر <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> على إنشاء مثيل لهذا <bdi dir="ltr" class="odt-ltr-term">bean.</bdi> تم شرح إنشاء مثيل <bdi dir="ltr" class="odt-ltr-term">bean</bdi> [<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] سابقًا. لذا، في النهاية، تم إنشاء مثيلين لـ <bdi dir="ltr" class="odt-ltr-term">bean:</bdi></p>
 <ul>
   <li>[<bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi>] من النوع [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.dao.ArticlesDaoSqlMap</bdi>]
   </li>
@@ -3873,7 +3873,7 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">كائن <bdi dir="ltr" class="odt-ltr-term">String</bdi> - الرسالة المراد عرضها في أسفل الصفحة</div></td></tr></table>
 
-<p>يحتوي كل رابط [<bdi dir="ltr" class="odt-ltr-term">Info</bdi>] في جدول المقالات بتنسيق <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> على عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالصيغة [?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">infos</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> حقل المعرف للمقال المعروض.</p>
+<p>يحتوي كل رابط [<bdi dir="ltr" class="odt-ltr-term">Info</bdi>] في جدول المقالات بتنسيق <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> على عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالصيغة [?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">infos</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> حقل المعرف للمقال المعروض.</p>
 <p><strong>الكود</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-77-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-77-2"> 2</a></span>
@@ -3920,7 +3920,7 @@
 <h4 id="3593-infosjsp">3.5.9.3. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">infos.jsp</bdi></span></h4>
 <p>تعرض هذه الصفحة معلومات عن أحد العناصر وتسمح أيضًا بشرائه:</p>
 <p><img src="images/1000000000000194000000FE6D00AD7C.png" width="404" height="254" style="width:10.686cm;height:6.719cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000194000000FE6D00AD7C.png" /></p>
-<p>يتم عرضه بعد طلب <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">infos</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong> أو طلب <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">achat</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong> عندما تكون الكمية المشتراة غير صحيحة. معلمات طلب وحدة التحكم هي كما يلي:</p>
+<p>يتم عرضه بعد طلب <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">infos</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong> أو طلب <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">achat</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong> عندما تكون الكمية المشتراة غير صحيحة. معلمات طلب وحدة التحكم هي كما يلي:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a>actions
 </code></pre></div>
@@ -3935,9 +3935,9 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">كائن سلسلة - القيمة المراد عرضها في حقل الإدخال [الكمية]</div></td></tr></table>
 
-<p>يتم استخدام حقول [<bdi dir="ltr" class="odt-ltr-term">msg</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">qte</bdi>] في حالة حدوث خطأ في الإدخال يتعلق بالكمية:</p>
+<p>يتم استخدام حقول [msg] و [qte] في حالة حدوث خطأ في الإدخال يتعلق بالكمية:</p>
 <p><img src="images/1000000000000181000000A0959F72B9.png" width="385" height="160" style="width:10.185cm;height:4.233cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000181000000A0959F72B9.png" /></p>
-<p>تحتوي هذه الصفحة على نموذج يتم إرساله عبر زر [شراء]. عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> الهدف لطلب <bdi dir="ltr" class="odt-ltr-term">POST</bdi> هو [?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">purchase</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> معرف العنصر الذي تم شراؤه.</p>
+<p>تحتوي هذه الصفحة على نموذج يتم إرساله عبر زر [شراء]. عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> الهدف لطلب <bdi dir="ltr" class="odt-ltr-term">POST</bdi> هو [?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">purchase</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> معرف العنصر الذي تم شراؤه.</p>
 <p><strong>الرمز</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-82-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-82-2"> 2</a></span>
@@ -3998,7 +3998,7 @@
 <h4 id="3594-cartjsp">3.5.9.4. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">cart.jsp</bdi></span></h4>
 <p>تعرض هذه الصفحة محتويات سلة التسوق:</p>
 <p><img src="images/100000000000019F00000105086F35AE.png" width="415" height="261" style="width:10.977cm;height:6.904cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019F00000105086F35AE.png" /></p>
-<p>يتم عرضها بعد إرسال طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">cart</bdi></strong> أو <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">remove</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong>. معلمات طلب وحدة التحكم هي كما يلي:</p>
+<p>يتم عرضها بعد إرسال طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">cart</bdi></strong> أو <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">remove</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong>. معلمات طلب وحدة التحكم هي كما يلي:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a>actions
 </code></pre></div>
@@ -4007,7 +4007,7 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">كائن من النوع [<bdi dir="ltr" class="odt-ltr-term">Cart</bdi>] - سلة التسوق المراد عرضها</div></td></tr></table>
 
-<p>يحتوي كل رابط [إزالة] في جدول عربة التسوق <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> على عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالصيغة [?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">removeitem</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> حقل [<bdi dir="ltr" class="odt-ltr-term">id</bdi>] للعنصر المراد إزالته من عربة التسوق.</p>
+<p>يحتوي كل رابط [إزالة] في جدول عربة التسوق <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> على عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالصيغة [?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">removeitem</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> حقل [id] للعنصر المراد إزالته من عربة التسوق.</p>
 <p><strong>الكود</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-85-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-85-2"> 2</a></span>
@@ -4058,7 +4058,7 @@
 <h4 id="3595-emptycartjsp">3.5.9.5. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">emptycart.jsp</bdi></span></h4>
 <p>تعرض هذه الصفحة معلومات تشير إلى أن سلة التسوق فارغة:</p>
 <p><img src="images/1000000000000125000000ADC60DE6F5.png" width="293" height="173" style="width:7.751cm;height:4.577cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000125000000ADC60DE6F5.png" /></p>
-<p>يتم عرضها بعد طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">cart</bdi></strong> أو <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">remove</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong>. معلمات طلب وحدة التحكم هي كما يلي:</p>
+<p>يتم عرضها بعد طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">cart</bdi></strong> أو <strong>/<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">remove</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong>. معلمات طلب وحدة التحكم هي كما يلي:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a>actions
 </code></pre></div>
@@ -4228,13 +4228,13 @@
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><bdi dir="ltr" class="odt-ltr-term">GET</bdi> /<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">list</bdi></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- طلب قائمة العناصر</div><div style="margin:0 0 0.5em 0">من فئة الأعمال</div><div style="margin:0 0 0.5em 0">- عرضها</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">[<bdi dir="ltr" class="odt-ltr-term">LIST</bdi>] أو [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-95-1" name="__codelineno-95-1" href="#__codelineno-95-1"></a>doInfo
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><bdi dir="ltr" class="odt-ltr-term">GET</bdi> /<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">info</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- استرجاع العنصر ذي المعرف <bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi> من</div><div style="margin:0 0 0.5em 0">فئة الأعمال</div><div style="margin:0 0 0.5em 0">- عرضه</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">[<bdi dir="ltr" class="odt-ltr-term">INFO</bdi>] أو [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><bdi dir="ltr" class="odt-ltr-term">GET</bdi> /<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">info</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- استرجاع العنصر ذي المعرف id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi> من</div><div style="margin:0 0 0.5em 0">فئة الأعمال</div><div style="margin:0 0 0.5em 0">- عرضه</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">[<bdi dir="ltr" class="odt-ltr-term">INFO</bdi>] أو [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-96-1" name="__codelineno-96-1" href="#__codelineno-96-1"></a>doPurchase
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><bdi dir="ltr" class="odt-ltr-term">POST</bdi> /<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">purchase</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></div><div style="margin:0 0 0.5em 0">- الكمية المشتراة مضمنة في المعلمات المرسلة</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- طلب العنصر ذي الرقم التعريفي <bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi> من</div><div style="margin:0 0 0.5em 0">فئة الأعمال</div><div style="margin:0 0 0.5em 0">- أضفه إلى سلة التسوق في</div><div style="margin:0 0 0.5em 0">جلسة عمل العميل</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">[<bdi dir="ltr" class="odt-ltr-term">LIST</bdi>] أو [<bdi dir="ltr" class="odt-ltr-term">INFO</bdi>]</div><div style="margin:0 0 0.5em 0">أو [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><bdi dir="ltr" class="odt-ltr-term">POST</bdi> /<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">purchase</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></div><div style="margin:0 0 0.5em 0">- الكمية المشتراة مضمنة في المعلمات المرسلة</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- طلب العنصر ذي الرقم التعريفي id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi> من</div><div style="margin:0 0 0.5em 0">فئة الأعمال</div><div style="margin:0 0 0.5em 0">- أضفه إلى سلة التسوق في</div><div style="margin:0 0 0.5em 0">جلسة عمل العميل</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">[<bdi dir="ltr" class="odt-ltr-term">LIST</bdi>] أو [<bdi dir="ltr" class="odt-ltr-term">INFO</bdi>]</div><div style="margin:0 0 0.5em 0">أو [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-97-1" name="__codelineno-97-1" href="#__codelineno-97-1"></a>doRemovePurchase
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><bdi dir="ltr" class="odt-ltr-term">GET</bdi> /<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">removePurchase</bdi>&amp;<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- إزالة العنصر ذي المعرف <bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi> من</div><div style="margin:0 0 0.5em 0">قائمة التسوق في</div><div style="margin:0 0 0.5em 0">جلسة عمل العميل</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">[<bdi dir="ltr" class="odt-ltr-term">CART</bdi>]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><bdi dir="ltr" class="odt-ltr-term">GET</bdi> /<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">removePurchase</bdi>&amp;id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- إزالة العنصر ذي المعرف id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi> من</div><div style="margin:0 0 0.5em 0">قائمة التسوق في</div><div style="margin:0 0 0.5em 0">جلسة عمل العميل</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">[<bdi dir="ltr" class="odt-ltr-term">CART</bdi>]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-98-1" name="__codelineno-98-1" href="#__codelineno-98-1"></a>doCart
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><bdi dir="ltr" class="odt-ltr-term">GET</bdi> /<bdi dir="ltr" class="odt-ltr-term">main</bdi>?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">cart</bdi></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">- عرض</div><div style="margin:0 0 0.5em 0">جلسة العميل</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">[<bdi dir="ltr" class="odt-ltr-term">CART</bdi>] أو [<bdi dir="ltr" class="odt-ltr-term">EMPTY_CART</bdi>]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
@@ -5648,7 +5648,7 @@
   </li>
   <li>تمت معالجة العروض بواسطة صفحات <bdi dir="ltr" class="odt-ltr-term">JSP</bdi>
   </li>
-  <li>تم التعامل مع النموذج بواسطة مجموعة من ثلاثة ملفات .<bdi dir="ltr" class="odt-ltr-term">jar</bdi>
+  <li>تم التعامل مع النموذج بواسطة مجموعة من ثلاثة ملفات .jar
   </li>
 </ul>
 
@@ -5691,7 +5691,7 @@
   </li>
   <li>إذا كان طلب العميل يحتوي على معلمات نموذج، فإن وحدة التحكم تضعها في كائن <b><bdi dir="ltr" class="odt-ltr-term">Bean</bdi></b>. يتم تخزين كائنات <b><bdi dir="ltr" class="odt-ltr-term">Bean</bdi></b> التي تم إنشاؤها بمرور الوقت في الجلسة أو طلب العميل. هذا السلوك قابل للتكوين. لا يلزم إعادة إنشائها إذا كانت قد تم إنشاؤها بالفعل.
   </li>
-  <li>في ملف التكوين <b><bdi dir="ltr" class="odt-ltr-term">struts-config</bdi></b>.<b><bdi dir="ltr" class="odt-ltr-term">xml</bdi></b>، يرتبط كل عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> المراد معالجته برمجيًا (وبالتالي لا يتوافق مع عرض <bdi dir="ltr" class="odt-ltr-term">JSP</bdi> يمكن طلبه مباشرة) بمعلومات معينة:
+  <li>في ملف التكوين <b><bdi dir="ltr" class="odt-ltr-term">struts-config</bdi></b>.<b>xml</b>، يرتبط كل عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> المراد معالجته برمجيًا (وبالتالي لا يتوافق مع عرض <bdi dir="ltr" class="odt-ltr-term">JSP</bdi> يمكن طلبه مباشرة) بمعلومات معينة:
     <ul>
       <li><b>اسم فئة <bdi dir="ltr" class="odt-ltr-term">Action</bdi> </b>المسؤولة عن معالجة الطلب. هنا مرة أخرى، يمكن تخزين كائن <b><bdi dir="ltr" class="odt-ltr-term">Action</bdi></b> الذي تم إنشاء مثيل له في الجلسة أو الطلب.
       </li>
@@ -5796,7 +5796,7 @@
 <ul>
   <li>الصفحة الرئيسية للتطبيق هي [<bdi dir="ltr" class="odt-ltr-term">views/index.jsp</bdi>] (ملف الترحيب)
   </li>
-  <li>سيتم إعادة توجيه طلبات <bdi dir="ltr" class="odt-ltr-term">URL</bdi> ذات الصيغة *.<bdi dir="ltr" class="odt-ltr-term">do</bdi> إلى سيرفلت [<bdi dir="ltr" class="odt-ltr-term">strutswebarticles</bdi>] (<bdi dir="ltr" class="odt-ltr-term">servlet-mapping</bdi>)
+  <li>سيتم إعادة توجيه طلبات <bdi dir="ltr" class="odt-ltr-term">URL</bdi> ذات الصيغة *.do إلى سيرفلت [<bdi dir="ltr" class="odt-ltr-term">strutswebarticles</bdi>] (<bdi dir="ltr" class="odt-ltr-term">servlet-mapping</bdi>)
   </li>
   <li>البرنامج الخادم [<bdi dir="ltr" class="odt-ltr-term">strutswebarticles</bdi>] هو مثيل لفئة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.web.struts.MainServlet</bdi>] (<bdi dir="ltr" class="odt-ltr-term">servlet-name</bdi>, <bdi dir="ltr" class="odt-ltr-term">servlet-class</bdi>)
   </li>
@@ -5942,7 +5942,7 @@
 
 <p><img src="images/10000000000000E400000077DF59987B.png" width="228" height="119" style="width:6.033cm;height:3.149cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E400000077DF59987B.png" /></p>
 <h3 id="364-jsp">3.6.4. <span style="color: #4f81bd">طرق عرض <bdi dir="ltr" class="odt-ltr-term">JSP</bdi></span></h3>
-<p>طرق عرض <bdi dir="ltr" class="odt-ltr-term">JSP</bdi> المستخدمة هنا هي أيضًا تلك الموجودة في الإصدار السابق. تم إجراء تغييرات قليلة جدًا: تم تغيير عناوين <bdi dir="ltr" class="odt-ltr-term">URL</bdi> من النموذج [?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">XX</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">YY</bdi>&amp; ...] إلى [/<bdi dir="ltr" class="odt-ltr-term">XX.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">YY</bdi>&amp;....]. نكرر هنا التفسيرات التي سبق تقديمها لتجنب عودة المستخدم إلى الوراء. من المهم أن نفهم أن المعلومات التي يمررها وحدة التحكم إلى العرض هي نفسها تمامًا في كلا الإصدارين. لم يتغير شيء في هذا الصدد.</p>
+<p>طرق عرض <bdi dir="ltr" class="odt-ltr-term">JSP</bdi> المستخدمة هنا هي أيضًا تلك الموجودة في الإصدار السابق. تم إجراء تغييرات قليلة جدًا: تم تغيير عناوين <bdi dir="ltr" class="odt-ltr-term">URL</bdi> من النموذج [?<bdi dir="ltr" class="odt-ltr-term">action</bdi>=<bdi dir="ltr" class="odt-ltr-term">XX</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">YY</bdi>&amp; ...] إلى [/<bdi dir="ltr" class="odt-ltr-term">XX.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">YY</bdi>&amp;....]. نكرر هنا التفسيرات التي سبق تقديمها لتجنب عودة المستخدم إلى الوراء. من المهم أن نفهم أن المعلومات التي يمررها وحدة التحكم إلى العرض هي نفسها تمامًا في كلا الإصدارين. لم يتغير شيء في هذا الصدد.</p>
 <h4 id="3641-entetejsp">3.6.4.1. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">entete.jsp</bdi></span></h4>
 <p>لضمان الاتساق عبر طرق العرض المختلفة، ستشترك جميعها في نفس الرأس، الذي يعرض اسم التطبيق مع القائمة:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012C00000053AABF912F.png" width="300" height="83" style="display:inline-block; margin:4px;width:7.936cm;height:2.196cm;" class="odt-zoomable" data-zoom-src="images/100000000000012C00000053AABF912F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012200000057715AECAB.png" width="290" height="87" style="display:inline-block; margin:4px;width:7.669cm;height:2.302cm;" class="odt-zoomable" data-zoom-src="images/100000000000012200000057715AECAB.png" /></td></tr></table>
@@ -6013,7 +6013,7 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">كائن <bdi dir="ltr" class="odt-ltr-term">String</bdi> - الرسالة المراد عرضها في أسفل الصفحة</div></td></tr></table>
 
-<p>يحتوي كل رابط [<bdi dir="ltr" class="odt-ltr-term">Info</bdi>] في جدول المقالات بتنسيق <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> على عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالصيغة [/<bdi dir="ltr" class="odt-ltr-term">infos.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> حقل المعرف للمقال المعروض.</p>
+<p>يحتوي كل رابط [<bdi dir="ltr" class="odt-ltr-term">Info</bdi>] في جدول المقالات بتنسيق <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> على عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالصيغة [/<bdi dir="ltr" class="odt-ltr-term">infos.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> حقل المعرف للمقال المعروض.</p>
 <p><strong>الكود</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-132-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-132-2"> 2</a></span>
@@ -6061,7 +6061,7 @@
 <h4 id="3643-infosjsp">3.6.4.3. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">infos.jsp</bdi></span></h4>
 <p>تعرض هذه الصفحة معلومات عن أحد العناصر وتسمح أيضًا بشرائه:</p>
 <p><img src="images/1000000000000194000000FE6D00AD7C.png" width="404" height="254" style="width:10.686cm;height:6.719cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000194000000FE6D00AD7C.png" /></p>
-<p>يتم عرضه بعد طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">infos.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong> أو طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">achat.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong> عندما تكون الكمية المشتراة غير صحيحة. عناصر طلب وحدة التحكم هي كما يلي:</p>
+<p>يتم عرضه بعد طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">infos.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong> أو طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">achat.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong> عندما تكون الكمية المشتراة غير صحيحة. عناصر طلب وحدة التحكم هي كما يلي:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-133-1" name="__codelineno-133-1" href="#__codelineno-133-1"></a>الإجراءات
 </code></pre></div>
@@ -6076,9 +6076,9 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">كائن سلسلة - القيمة المراد عرضها في حقل الإدخال [الكمية]</div></td></tr></table>
 
-<p>يتم استخدام حقول [<bdi dir="ltr" class="odt-ltr-term">msg</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">qte</bdi>] في حالة حدوث خطأ في الإدخال يتعلق بالكمية:</p>
+<p>يتم استخدام حقول [msg] و [qte] في حالة حدوث خطأ في الإدخال يتعلق بالكمية:</p>
 <p><img src="images/1000000000000181000000A0959F72B9.png" width="385" height="160" style="width:10.185cm;height:4.233cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000181000000A0959F72B9.png" /></p>
-<p>تحتوي هذه الصفحة على نموذج يتم إرساله عبر زر [شراء]. عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> الهدف لطلب <bdi dir="ltr" class="odt-ltr-term">POST</bdi> هو [/<bdi dir="ltr" class="odt-ltr-term">achat.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> معرف العنصر الذي تم شراؤه.</p>
+<p>تحتوي هذه الصفحة على نموذج يتم إرساله عبر زر [شراء]. عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> الهدف لطلب <bdi dir="ltr" class="odt-ltr-term">POST</bdi> هو [/<bdi dir="ltr" class="odt-ltr-term">achat.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> معرف العنصر الذي تم شراؤه.</p>
 <p><strong>الكود</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-137-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-137-2"> 2</a></span>
@@ -6140,7 +6140,7 @@
 <h4 id="3644-cartjsp">3.6.4.4. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">cart.jsp</bdi></span></h4>
 <p>تعرض هذه الصفحة محتويات سلة التسوق:</p>
 <p><img src="images/100000000000019F00000105086F35AE.png" width="415" height="261" style="width:10.977cm;height:6.904cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019F00000105086F35AE.png" /></p>
-<p>يتم عرضها بعد إرسال طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">panier.do</bdi></strong> أو <strong>/<bdi dir="ltr" class="odt-ltr-term">retirerachat.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong>. معلمات طلب وحدة التحكم هي كما يلي:</p>
+<p>يتم عرضها بعد إرسال طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">panier.do</bdi></strong> أو <strong>/<bdi dir="ltr" class="odt-ltr-term">retirerachat.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong>. معلمات طلب وحدة التحكم هي كما يلي:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-138-1" name="__codelineno-138-1" href="#__codelineno-138-1"></a>الإجراءات
 </code></pre></div>
@@ -6149,7 +6149,7 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">كائن من النوع [<bdi dir="ltr" class="odt-ltr-term">ShoppingCart</bdi>] - عربة التسوق المراد عرضها</div></td></tr></table>
 
-<p>يحتوي كل رابط [إزالة] في مصفوفة عربة التسوق <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> على عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالصيغة [<bdi dir="ltr" class="odt-ltr-term">removeitem.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> حقل [<bdi dir="ltr" class="odt-ltr-term">id</bdi>] للعنصر المراد إزالته من عربة التسوق.</p>
+<p>يحتوي كل رابط [إزالة] في مصفوفة عربة التسوق <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> على عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالصيغة [<bdi dir="ltr" class="odt-ltr-term">removeitem.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi>]، حيث يمثل <bdi dir="ltr" class="odt-ltr-term">ID</bdi> حقل [id] للعنصر المراد إزالته من عربة التسوق.</p>
 <p><strong>الكود</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-140-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-140-2"> 2</a></span>
@@ -6201,7 +6201,7 @@
 <h4 id="3645-emptycartjsp">3.6.4.5. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">emptycart.jsp</bdi></span></h4>
 <p>تعرض هذه الصفحة معلومات تشير إلى أن سلة التسوق فارغة:</p>
 <p><img src="images/1000000000000125000000ADC60DE6F5.png" width="293" height="173" style="width:7.751cm;height:4.577cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000125000000ADC60DE6F5.png" /></p>
-<p>يتم عرضها بعد إرسال طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">panier.do</bdi></strong> أو <strong>/<bdi dir="ltr" class="odt-ltr-term">retirerachat.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong>. معلمات طلب وحدة التحكم هي كما يلي:</p>
+<p>يتم عرضها بعد إرسال طلب إلى <strong>/<bdi dir="ltr" class="odt-ltr-term">panier.do</bdi></strong> أو <strong>/<bdi dir="ltr" class="odt-ltr-term">retirerachat.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">ID</bdi></strong>. معلمات طلب وحدة التحكم هي كما يلي:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-141-1" name="__codelineno-141-1" href="#__codelineno-141-1"></a>actions
 </code></pre></div>
@@ -6617,7 +6617,7 @@
 <a id="__codelineno-149-17" name="__codelineno-149-17"></a><span class="w">    </span><span class="o">&lt;</span><span class="err">/servlet-mapping&gt;</span>
 <a id="__codelineno-149-18" name="__codelineno-149-18"></a><span class="o">&lt;</span><span class="err">/web-app&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>سيتم التعامل مع أي عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> ينتهي بـ .<bdi dir="ltr" class="odt-ltr-term">do</bdi> بواسطة مثيل لفئة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.web.struts.MainServlet</bdi>]</p>
+<p>سيتم التعامل مع أي عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> ينتهي بـ .do بواسطة مثيل لفئة [<bdi dir="ltr" class="odt-ltr-term">istia.st.articles.web.struts.MainServlet</bdi>]</p>
 <h3 id="366-struts">3.6.6. <span style="color: #4f81bd">إجراءات تطبيق <bdi dir="ltr" class="odt-ltr-term">Struts</bdi></span></h3>
 <h4 id="3661">3.6.6.1. <span style="color: #4f81bd">مقدمة</span></h4>
 <p>سيتم تنفيذ كل إجراء من إجراءات <bdi dir="ltr" class="odt-ltr-term">Struts</bdi> كفئة. في الإصدار السابق، كان يتم تنفيذ كل إجراء كطريقة في وحدة التحكم في التطبيق. عادةً ما تتضمن كتابة فئة [<bdi dir="ltr" class="odt-ltr-term">Action</bdi>] ما يلي:</p>
@@ -7134,9 +7134,9 @@
 <ul>
   <li>بداية طريقة [<bdi dir="ltr" class="odt-ltr-term">execute</bdi>] مطابقة لتلك التي تمت مناقشتها سابقًا. وسيكون هذا هو الحال أيضًا بالنسبة للإجراءات الأخرى.
   </li>
-  <li>تسترد الطريقة المعلمة [<bdi dir="ltr" class="odt-ltr-term">id</bdi>]، التي يجب أن تكون موجودة عادةً في عنوان <bdi dir="ltr" class="odt-ltr-term">URL.</bdi> يجب أن يكون عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالفعل بالصيغة [/<bdi dir="ltr" class="odt-ltr-term">infos.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">X</bdi>]. يتم إجراء فحوصات متنوعة للتحقق من وجود وصحة المعلمة [<bdi dir="ltr" class="odt-ltr-term">id</bdi>]. إذا كانت هناك مشكلة، يتم عرض طريقة العرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>].
+  <li>تسترد الطريقة المعلمة [id]، التي يجب أن تكون موجودة عادةً في عنوان <bdi dir="ltr" class="odt-ltr-term">URL.</bdi> يجب أن يكون عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالفعل بالصيغة [/<bdi dir="ltr" class="odt-ltr-term">infos.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">X</bdi>]. يتم إجراء فحوصات متنوعة للتحقق من وجود وصحة المعلمة [id]. إذا كانت هناك مشكلة، يتم عرض طريقة العرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>].
   </li>
-  <li>إذا كان [<bdi dir="ltr" class="odt-ltr-term">id</bdi>] صالحًا، يتم طلب العنصر المقابل من طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>]. إذا أدى ذلك إلى حدوث استثناء أو إذا لم يتم العثور على العنصر، يتم إرسال عرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>] مرة أخرى.
+  <li>إذا كان [id] صالحًا، يتم طلب العنصر المقابل من طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>]. إذا أدى ذلك إلى حدوث استثناء أو إذا لم يتم العثور على العنصر، يتم إرسال عرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>] مرة أخرى.
   </li>
   <li>إذا سارت الأمور على ما يرام، يتم تخزين العنصر المسترد في الجلسة. هذه نقطة قابلة للنقاش. هنا، نفترض أن العميل قد يشتري هذا العنصر. إذا فعل ذلك، فسنسترده من الجلسة بدلاً من طلبه مرة أخرى من طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>].
   </li>
@@ -7369,9 +7369,9 @@
 <a id="__codelineno-166-9" name="__codelineno-166-9"></a>        <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <ul>
-  <li>يوجد معلمتان في الطلب: [<bdi dir="ltr" class="odt-ltr-term">id</bdi>]: رقم العنصر، [<bdi dir="ltr" class="odt-ltr-term">qte</bdi>]: الكمية المشتراة.
+  <li>يوجد معلمتان في الطلب: [id]: رقم العنصر، [qte]: الكمية المشتراة.
   </li>
-  <li>يتم التحقق من وجود المعلمة [<bdi dir="ltr" class="odt-ltr-term">qte</bdi>] وصحتها. إذا تبين أن هذه المعلمة غير صحيحة، يتم إرجاع عرض [<bdi dir="ltr" class="odt-ltr-term">INFOS</bdi>] إلى المستخدم مع رسالة خطأ:
+  <li>يتم التحقق من وجود المعلمة [qte] وصحتها. إذا تبين أن هذه المعلمة غير صحيحة، يتم إرجاع عرض [<bdi dir="ltr" class="odt-ltr-term">INFOS</bdi>] إلى المستخدم مع رسالة خطأ:
   </li>
 </ul>
 
@@ -7808,7 +7808,7 @@
 <ul>
   <li>بداية طريقة [<bdi dir="ltr" class="odt-ltr-term">execute</bdi>] مطابقة لتلك التي تمت دراستها سابقًا.
   </li>
-  <li>يتحقق الكود التالي من وجود المعلمة [<bdi dir="ltr" class="odt-ltr-term">id</bdi>] وصحتها. إذا كانت غير صحيحة، يتم إرسال عرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>].
+  <li>يتحقق الكود التالي من وجود المعلمة [id] وصحتها. إذا كانت غير صحيحة، يتم إرسال عرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>].
   </li>
   <li>وإلا، تتم إزالة عملية الشراء من سلة التسوق:
   </li>
@@ -8099,7 +8099,7 @@
   </li>
   <li>تمت معالجة العروض بواسطة صفحات <bdi dir="ltr" class="odt-ltr-term">JSP</bdi>
   </li>
-  <li>تم التعامل مع النموذج بواسطة مجموعة من ثلاثة ملفات .<bdi dir="ltr" class="odt-ltr-term">jar</bdi>
+  <li>تم التعامل مع النموذج بواسطة مجموعة من ثلاثة ملفات .jar
   </li>
 </ul>
 
@@ -8255,7 +8255,7 @@
 <ul>
   <li>الصفحة الرئيسية للتطبيق هي [/<bdi dir="ltr" class="odt-ltr-term">vues/index.jsp</bdi>] (ملف الترحيب)
   </li>
-  <li>سيتم إعادة توجيه طلبات <bdi dir="ltr" class="odt-ltr-term">URL</bdi> ذات الصيغة *.<bdi dir="ltr" class="odt-ltr-term">do</bdi> إلى سيرفلت [<bdi dir="ltr" class="odt-ltr-term">springwebarticles</bdi>] (<bdi dir="ltr" class="odt-ltr-term">servlet-mapping</bdi>)
+  <li>سيتم إعادة توجيه طلبات <bdi dir="ltr" class="odt-ltr-term">URL</bdi> ذات الصيغة *.do إلى سيرفلت [<bdi dir="ltr" class="odt-ltr-term">springwebarticles</bdi>] (<bdi dir="ltr" class="odt-ltr-term">servlet-mapping</bdi>)
   </li>
   <li>البرنامج الخادم [<bdi dir="ltr" class="odt-ltr-term">springwebarticles</bdi>] هو مثيل لفئة [<bdi dir="ltr" class="odt-ltr-term">org.springframework.web.servlet.DispatcherServlet</bdi>] (<bdi dir="ltr" class="odt-ltr-term">servlet-name</bdi>, <bdi dir="ltr" class="odt-ltr-term">servlet-class</bdi>) التي يوفرها <bdi dir="ltr" class="odt-ltr-term">Spring.</bdi>
   </li>
@@ -8310,7 +8310,7 @@
 </code></pre></div></td></tr></table></div>
 <p>بعض العناصر مألوفة، في حين أن البعض الآخر أقل شيوعًا. سيتم إنشاء ثلاث حبات أثناء تهيئة التطبيق:</p>
 <ul>
-  <li><b><bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi></b>: خدمة توفر الوصول إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">dao</bdi>]
+  <li><b><bdi dir="ltr" class="odt-ltr-term">articlesDao</bdi></b>: خدمة توفر الوصول إلى طبقة [dao]
   </li>
   <li><b><bdi dir="ltr" class="odt-ltr-term">articlesDomain</bdi></b>: خدمة توفر الوصول إلى النموذج
   </li>
@@ -9569,9 +9569,9 @@
 </code></pre></div></td></tr></table></div>
 <p><strong>تعليقات</strong>:</p>
 <ul>
-  <li>تسترد طريقة [<bdi dir="ltr" class="odt-ltr-term">handleRequest</bdi>] المعلمة [<bdi dir="ltr" class="odt-ltr-term">id</bdi>]، التي يجب أن تكون موجودة عادةً في عنوان <bdi dir="ltr" class="odt-ltr-term">URL.</bdi> يجب أن يكون عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالفعل بالصيغة [/<bdi dir="ltr" class="odt-ltr-term">infos.do</bdi>?<bdi dir="ltr" class="odt-ltr-term">id</bdi>=<bdi dir="ltr" class="odt-ltr-term">X</bdi>]. يتم إجراء فحوصات متنوعة للتحقق من وجود وصحة المعلمة [<bdi dir="ltr" class="odt-ltr-term">id</bdi>]. إذا كانت هناك مشكلة، يتم عرض طريقة العرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>].
+  <li>تسترد طريقة [<bdi dir="ltr" class="odt-ltr-term">handleRequest</bdi>] المعلمة [id]، التي يجب أن تكون موجودة عادةً في عنوان <bdi dir="ltr" class="odt-ltr-term">URL.</bdi> يجب أن يكون عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بالفعل بالصيغة [/<bdi dir="ltr" class="odt-ltr-term">infos.do</bdi>?id=<bdi dir="ltr" class="odt-ltr-term">X</bdi>]. يتم إجراء فحوصات متنوعة للتحقق من وجود وصحة المعلمة [id]. إذا كانت هناك مشكلة، يتم عرض طريقة العرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>].
   </li>
-  <li>إذا كان [<bdi dir="ltr" class="odt-ltr-term">id</bdi>] صالحًا، يتم طلب العنصر المقابل من طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>]. إذا أدى ذلك إلى حدوث استثناء أو إذا لم يتم العثور على العنصر، يتم إرسال عرض [<bdi dir="ltr" class="odt-ltr-term">ERROR</bdi>] مرة أخرى.
+  <li>إذا كان [id] صالحًا، يتم طلب العنصر المقابل من طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>]. إذا أدى ذلك إلى حدوث استثناء أو إذا لم يتم العثور على العنصر، يتم إرسال عرض [<bdi dir="ltr" class="odt-ltr-term">ERROR</bdi>] مرة أخرى.
   </li>
   <li>إذا سارت الأمور على ما يرام، يتم تخزين العنصر المسترد في الجلسة. هذه نقطة قابلة للنقاش. هنا، نفترض أن العميل قد يشتري هذا العنصر. إذا فعل ذلك، فسنسترده من الجلسة بدلاً من طلبه مرة أخرى من طبقة [<bdi dir="ltr" class="odt-ltr-term">domain</bdi>].
   </li>
@@ -9769,9 +9769,9 @@
 <a id="__codelineno-228-9" name="__codelineno-228-9" href="#__codelineno-228-9"></a>        <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div>
 <ul>
-  <li>يحتوي الطلب على معلمتين: [<bdi dir="ltr" class="odt-ltr-term">id</bdi>]: رقم العنصر، [<bdi dir="ltr" class="odt-ltr-term">qte</bdi>]: الكمية المشتراة.
+  <li>يحتوي الطلب على معلمتين: [id]: رقم العنصر، [qte]: الكمية المشتراة.
   </li>
-  <li>يتم التحقق من وجود المعلمة [<bdi dir="ltr" class="odt-ltr-term">qte</bdi>] وصحتها. إذا تبين أن هذه المعلمة غير صحيحة، يتم إرجاع عرض [<bdi dir="ltr" class="odt-ltr-term">INFOS</bdi>] إلى المستخدم مع رسالة خطأ:
+  <li>يتم التحقق من وجود المعلمة [qte] وصحتها. إذا تبين أن هذه المعلمة غير صحيحة، يتم إرجاع عرض [<bdi dir="ltr" class="odt-ltr-term">INFOS</bdi>] إلى المستخدم مع رسالة خطأ:
   </li>
 </ul>
 
@@ -10180,7 +10180,7 @@
 </code></pre></div></td></tr></table></div>
 <p><strong>تعليقات</strong>:</p>
 <ul>
-  <li>يتحقق الكود من وجود المعلمة [<bdi dir="ltr" class="odt-ltr-term">id</bdi>] وصحتها. إذا كانت غير صحيحة، يتم إرسال عرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>].
+  <li>يتحقق الكود من وجود المعلمة [id] وصحتها. إذا كانت غير صحيحة، يتم إرسال عرض [<bdi dir="ltr" class="odt-ltr-term">ERRORS</bdi>].
   </li>
   <li>وإلا، يتم إزالة العنصر من سلة التسوق:
   </li>
